@@ -1,6 +1,7 @@
 import { useEffect, useState, type FormEvent, type ReactNode } from "react";
 import { useLang } from "../i18n";
 import { Reveal } from "../components/Reveal";
+import { safeMailto } from "../lib/security";
 import type { Route } from "../router";
 
 const KEYS = ["ride", "food", "grocery", "pharmacy", "cargo", "moped"] as const;
@@ -55,7 +56,7 @@ const BUSINESS_ROLE_IMAGES: Record<BusinessRole, string> = {
   restaurant: "/deliervy.png",
   shop: "/shoopss.jpg",
   cargo: "/cargo.png",
-  fleet: "/Gemini_Generated_Image_fhncqsfhncqsfhnc.jpg",
+  fleet: "/business-dashboard.png",
 };
 
 function BusinessBrand() {
@@ -135,7 +136,7 @@ export function BusinessOverviewPage({ navigate }: { navigate: (route: Route) =>
             </BusinessRouteLink>
           </article>
           <div className="business-feature-media">
-            <img src="/Gemini_Generated_Image_fhncqsfhncqsfhnc.jpg" alt={story.dashboardAlt} />
+            <img src="/business-dashboard.png" alt={story.dashboardAlt} />
           </div>
         </div>
       </section>
@@ -367,7 +368,7 @@ export function BusinessAuthPage({ navigate }: { navigate: (route: Route) => voi
           <BusinessBrand />
         </BusinessRouteLink>
         <div className="business-auth-showcase-image">
-          <img src="/Gemini_Generated_Image_fhncqsfhncqsfhnc.jpg" alt={copy.preview.dashboardImageAlt} />
+          <img src="/business-dashboard.png" alt={copy.preview.dashboardImageAlt} />
           <span>{copy.preview.livePreview}</span>
         </div>
         <div className="business-auth-showcase-copy">
@@ -519,14 +520,18 @@ export function ContactPage() {
         <div className="container contact-grid">
           <Reveal>
             <div className="contact-info">
-              <a className="contact-row" href={`mailto:${c.email}`}>
-                <span className="contact-ico">@</span><div><small>Email</small><strong>{c.email}</strong></div>
-              </a>
-              <a className="contact-row" href={`tel:${c.phone.replace(/\s/g, "")}`}>
-                <span className="contact-ico">☎</span><div><small>Phone</small><strong>{c.phone}</strong></div>
-              </a>
+              {safeMailto(c.email) && (
+                <>
+                  <a className="contact-row" href={safeMailto(c.email) ?? undefined}>
+                    <span className="contact-ico">@</span><div><small>{c.labelEmail}</small><strong>{c.email}</strong></div>
+                  </a>
+                  <a className="contact-row" href={`tel:${c.phone.replace(/\s/g, "")}`}>
+                    <span className="contact-ico">☎</span><div><small>{c.labelPhone}</small><strong>{c.phone}</strong></div>
+                  </a>
+                </>
+              )}
               <div className="contact-row">
-                <span className="contact-ico">📍</span><div><small>{c.address}</small><strong>{c.address}</strong></div>
+                <span className="contact-ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg></span><div><small>{c.labelAddress}</small><strong>{c.address}</strong></div>
               </div>
             </div>
           </Reveal>

@@ -35,14 +35,14 @@ export function AccountPage({ navigate }: { navigate: (r: Route) => void }) {
               {a.payments.map((p) => (
                 <div className="acct-row" key={p.name}>
                   <div><strong>{p.name}</strong><span>{p.detail}</span></div>
-                  {p.primary && <em className="acct-badge">Primary</em>}
+                  {p.primary && <em className="acct-badge">{t.ui.primaryBadge}</em>}
                 </div>
               ))}
             </Reveal>
 
             <Reveal className="acct-card">
               <h3 className="acct-h">{a.placesTitle}</h3>
-              {a.places.map((p) => <div className="acct-row" key={p}><span className="acct-pin">📍</span><span>{p}</span></div>)}
+              {a.places.map((p) => <div className="acct-row" key={p}><span className="acct-pin"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg></span><span>{p}</span></div>)}
             </Reveal>
 
             <Reveal className="acct-card">

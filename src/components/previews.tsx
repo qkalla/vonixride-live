@@ -40,17 +40,17 @@ export function RidePreview() {
         </div>
 
         <div className="class-row">
-          <div className="class-chip active"><b>🚗</b><span>{h.standard}</span><em>1,240 ֏</em></div>
-          <div className="class-chip"><b>⭐</b><span>{h.comfort}</span><em>1,680 ֏</em></div>
-          <div className="class-chip"><b>💼</b><span>{h.business}</span><em>2,050 ֏</em></div>
+          <div className="class-chip active"><b><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden><path d="M5 11l1.5-4.5A2 2 0 0 1 8.4 5h7.2a2 2 0 0 1 1.9 1.5L19 11m-14 0h14a2 2 0 0 1 2 2v4h-2.5M5 11a2 2 0 0 0-2 2v4h2.5m0 0a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3zm11 0a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3z"/></svg></b><span>{h.standard}</span><em>1,240 ֏</em></div>
+          <div className="class-chip"><b><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6-5.4-3-5.4 3 1.1-6L3.2 9.4l6.1-.8z"/></svg></b><span>{h.comfort}</span><em>1,680 ֏</em></div>
+          <div className="class-chip"><b><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></svg></b><span>{h.business}</span><em>2,050 ֏</em></div>
         </div>
 
         <div className="fare-card">
-          <div className="fare-row"><span>Base fare</span><span>400 ֏</span></div>
+          <div className="fare-row"><span>{h.fareCard.base}</span><span>400 ֏</span></div>
           <div className="fare-row"><span>4.2 km × 180 ֏</span><span>756 ֏</span></div>
-          <div className="fare-row"><span>Time · 14 min</span><span>84 ֏</span></div>
-          <div className="fare-row"><span>Service fee</span><span>0 ֏</span></div>
-          <div className="fare-total"><span>Total</span><strong>1,240 ֏</strong></div>
+          <div className="fare-row"><span>{h.fareCard.time.replace("{min}", "14")}</span><span>84 ֏</span></div>
+          <div className="fare-row"><span>{h.fareCard.service}</span><span>0 ֏</span></div>
+          <div className="fare-total"><span>{h.fareCard.total}</span><strong>1,240 ֏</strong></div>
         </div>
 
         <div className="pay-row">
@@ -101,7 +101,7 @@ export function BusinessPreview({ variant = "card" }: { variant?: "card" | "port
       key: "fleet",
       title: portal.fleetName,
       label: portal.fleet,
-      image: "/Gemini_Generated_Image_fhncqsfhncqsfhnc.jpg",
+      image: "/business-dashboard.png",
       revenue: 392400,
       orders: "12",
     },

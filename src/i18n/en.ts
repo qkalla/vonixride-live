@@ -33,6 +33,12 @@ export const en = {
     proofRides: "rides completed",
     proofCities: "cities covered",
     proofSupport: "dispatch & support",
+    fareCard: {
+      base: "Base fare",
+      time: "Time · {min} min",
+      service: "Service fee",
+      total: "Total",
+    },
   },
   strip: [
     "Taxi", "Food delivery", "Supermarket", "Pharmacy", "Cargo",
@@ -358,6 +364,9 @@ export const en = {
       send: "Send message",
       sent: "Message sent — we'll get back to you soon.",
       topics: ["General", "Support", "Partnership", "Press"],
+      labelEmail: "Email",
+      labelPhone: "Phone",
+      labelAddress: "Address",
     },
     privacy: {
       title: "Privacy policy",
@@ -743,7 +752,7 @@ export const en = {
       { title: "Local stores", text: "Shops and boutiques across the city", img: "/shoopss.jpg" },
     ],
     popularTitle: "Popular right now",
-    popular: ["Khorovats", "Khash", "Khachapuri", "Dolma", "Lavash wraps", " gata & coffee", "Basturma", "Punjabi curry", "Lahmajun", "Churchkhela"],
+    popular: ["Khorovats", "Khash", "Khachapuri", "Dolma", "Lavash wraps", "gata & coffee", "Basturma", "Punjabi curry", "Lahmajun", "Churchkhela"],
     dishesTitle: "Tonight's inspiration",
     dishes: [
       { title: "Khorovats platter", text: "Charcoal-grilled meats with lavash and herbs", price: "from 4,500 ֏", img: "/categories/food/steaks.png" },
@@ -751,6 +760,19 @@ export const en = {
       { title: "Fresh market box", text: "Seasonal produce from SAS & Yerevan City", price: "from 3,200 ֏", img: "/grocery.png" },
     ],
     cta: "Open in app",
+    phone: {
+      title: "One Vonix order, every detail",
+      sub: "Discover, choose and track in one crisp food flow.",
+      deliverTo: "Where should we deliver?",
+      hungry: "Hungry now?",
+      food: "Vonix Food",
+      catFood: "Food",
+      catMarkets: "Markets",
+      live: "Courier approaching",
+      dish: "Khachapuri & salad",
+      total: "AMD total",
+      popularNear: "Popular near you",
+    },
   },
   account: {
     title: "Your Vonix account",
@@ -852,6 +874,11 @@ export const en = {
     doneCta: "Back to earning",
     back: "Back",
     required: "This field is required",
+  },
+  ui: {
+    prev: "Previous",
+    next: "Next",
+    primaryBadge: "Primary",
   },
 };
 

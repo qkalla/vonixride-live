@@ -56,21 +56,21 @@ export function FoodHubPage({ navigate }: { navigate: (r: Route) => void }) {
       <section className="section section-alt phone-showcase-section">
         <div className="container">
           <div className="section-head reveal">
-            <h2 className="display">One Vonix order, every detail</h2>
-            <p>Discover, choose and track in one crisp food flow.</p>
+            <h2 className="display">{f.phone.title}</h2>
+            <p>{f.phone.sub}</p>
           </div>
           <div className="phone-showcase reveal">
             <div className="vonix-phone phone-side phone-left">
               <div className="phone-speaker" />
               <div className="phone-status"><strong>9:41</strong><span>● ● ●</span></div>
-              <div className="phone-search">Where should we deliver?</div>
+              <div className="phone-search">{f.phone.deliverTo}</div>
               <div className="phone-copy">
-                <span>Hungry now?</span>
-                <strong>Vonix Food</strong>
+                <span>{f.phone.hungry}</span>
+                <strong>{f.phone.food}</strong>
               </div>
               <div className="phone-category-grid">
-                <div><img src="/images/food.jpg" alt="" /><span>Food</span></div>
-                <div><img src="/grocery.png" alt="" /><span>Markets</span></div>
+                <div><img src="/images/food.jpg" alt="" /><span>{f.phone.catFood}</span></div>
+                <div><img src="/grocery.png" alt="" /><span>{f.phone.catMarkets}</span></div>
               </div>
             </div>
             <div className="vonix-phone phone-main">
@@ -80,17 +80,17 @@ export function FoodHubPage({ navigate }: { navigate: (r: Route) => void }) {
                 <img src="/cab.png" alt="" />
               </div>
               <div className="phone-order-card">
-                <span className="phone-live">Courier approaching</span>
-                <strong>Khachapuri & salad</strong>
+                <span className="phone-live">{f.phone.live}</span>
+                <strong>{f.phone.dish}</strong>
                 <div className="phone-progress"><i /></div>
-                <div className="phone-total"><span>AMD total</span><strong>4,800 ֏</strong></div>
+                <div className="phone-total"><span>{f.phone.total}</span><strong>4,800 ֏</strong></div>
               </div>
             </div>
             <div className="vonix-phone phone-side phone-right">
               <div className="phone-speaker" />
               <div className="phone-status"><strong>9:41</strong><span>● ● ●</span></div>
               <div className="phone-copy phone-copy-small">
-                <span>Popular near you</span>
+                <span>{f.phone.popularNear}</span>
                 <strong>Yerevan</strong>
               </div>
               <div className="phone-place">

@@ -50,15 +50,13 @@ export function Header({ route, navigate }: { route: Route; navigate: (r: Route)
 
   useEffect(() => {
     if (!menuOpen) return;
-    const previousOverflow = document.body.style.overflow;
+    const prev = document.body.style.overflow;
     document.body.style.overflow = "hidden";
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setMenuOpen(false);
-    };
-    document.addEventListener("keydown", onKeyDown);
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") setMenuOpen(false); };
+    document.addEventListener("keydown", onKey);
     return () => {
-      document.body.style.overflow = previousOverflow;
-      document.removeEventListener("keydown", onKeyDown);
+      document.body.style.overflow = prev;
+      document.removeEventListener("keydown", onKey);
     };
   }, [menuOpen]);
 
@@ -116,7 +114,7 @@ export function Header({ route, navigate }: { route: Route; navigate: (r: Route)
     ],
   };
 
-  const quickActions: { kind: ActionKind; title: string; subtitle: string; to: Route }[] = [
+  const quickActions = [
     { kind: "driver", title: t.navigationMenu.actions.driver, subtitle: t.navigationMenu.actions.driverSub, to: "/business/get-started" },
     { kind: "courier", title: t.navigationMenu.actions.courier, subtitle: t.navigationMenu.actions.courierSub, to: "/business/get-started" },
     { kind: "merchant", title: t.navigationMenu.actions.merchant, subtitle: t.navigationMenu.actions.merchantSub, to: "/business/get-started" },
@@ -124,11 +122,10 @@ export function Header({ route, navigate }: { route: Route; navigate: (r: Route)
     { kind: "business", title: t.navigationMenu.actions.business, subtitle: t.navigationMenu.actions.businessSub, to: "/business/get-started" },
   ];
 
-  const shareUrl = encodeURIComponent("https://vonixride.live");
   const socialLinks = [
-    { label: "Facebook", short: "f", href: `https://www.facebook.com/sharer/sharer.php?u=${shareUrl}` },
-    { label: "LinkedIn", short: "in", href: `https://www.linkedin.com/sharing/share-offsite/?url=${shareUrl}` },
-    { label: "X", short: "𝕏", href: `https://twitter.com/intent/tweet?url=${shareUrl}` },
+    { label: "Facebook", short: "f", href: `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent("https://vonixride.live")}` },
+    { label: "LinkedIn", short: "in", href: `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent("https://vonixride.live")}` },
+    { label: "X", short: "𝕏", href: `https://twitter.com/intent/tweet?url=${encodeURIComponent("https://vonixride.live")}` },
   ];
 
   return (
@@ -141,18 +138,10 @@ export function Header({ route, navigate }: { route: Route; navigate: (r: Route)
           </button>
         </nav>
         <div className="nav-actions">
-          <a className="nav-cta" href="#/download" onClick={(event) => { event.preventDefault(); go("/download"); }}>
-            {t.nav.getApp}
-          </a>
+          <a className="nav-cta" href="#/download" onClick={(e) => { e.preventDefault(); go("/download"); }}>{t.nav.getApp}</a>
           <LangSwitcher />
-          <button
-            className="burger"
-            onClick={() => setMenuOpen(true)}
-            aria-label={t.nav.menu}
-            aria-expanded={menuOpen}
-            aria-controls="site-navigation"
-          >
-            <span /><span /><span />
+          <button className="burger" onClick={() => setMenuOpen(true)} aria-label={t.nav.menu} aria-expanded={menuOpen} aria-controls="site-navigation">
+            <span/><span/><span/>
           </button>
         </div>
       </div>
@@ -162,76 +151,46 @@ export function Header({ route, navigate }: { route: Route; navigate: (r: Route)
             <Brand onClick={() => go("/")} />
             <div className="menu-top-actions">
               <LangSwitcher />
-              <a className="menu-quick-link" href="#/download" onClick={(event) => { event.preventDefault(); go("/download"); }}>
-                {t.nav.getApp}
-              </a>
+              <a className="menu-quick-link" href="#/download" onClick={(e) => { e.preventDefault(); go("/download"); }}>{t.nav.getApp}</a>
               <button type="button" className="menu-close" aria-label={t.nav.close} onClick={() => setMenuOpen(false)}>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
-                  <path d="m6 6 12 12M18 6 6 18" />
-                </svg>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
               </button>
             </div>
           </div>
-
           <div className="menu-body">
-            <section className="menu-main-panel" aria-label={t.navigationMenu.menuTitle}>
-              <div className="menu-section-tabs" role="tablist" aria-label={t.navigationMenu.menuTitle}>
-                {sections.map((section) => (
-                  <button
-                    type="button"
-                    role="tab"
-                    aria-selected={activeSection === section.id}
-                    className={`menu-section-tab${activeSection === section.id ? " active" : ""}`}
-                    key={section.id}
-                    onClick={() => setActiveSection(section.id)}
-                  >
-                    {section.label}
-                  </button>
-                ))}
-              </div>
-              <div className="menu-links-grid" role="tabpanel">
-                {links[activeSection].map((item) => (
-                  <a key={`${item.label}-${item.to}`} href={`#${item.to}`} onClick={(event) => { event.preventDefault(); go(item.to); }}>
-                    <span>{item.label}</span>
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                      <path d="M5 12h14M13 6l6 6-6 6" />
-                    </svg>
-                  </a>
-                ))}
-              </div>
-            </section>
-
+            {sections.map(section => (
+              <details key={section.id} open={activeSection===section.id} onToggle={() => setActiveSection(section.id)} className="menu-section-accordion">
+                <summary className="menu-section-summary">{section.label}</summary>
+                <div className="menu-links-grid">
+                  {links[section.id].map(item => (
+                    <a key={`${item.label}-${item.to}`} href={`#${item.to}`} onClick={(e)=>{e.preventDefault();go(item.to);}}>{item.label}</a>
+                  ))}
+                </div>
+              </details>
+            ))}
             <aside className="menu-actions-panel" aria-label={t.navigationMenu.quickActionsTitle}>
               <h2>{t.navigationMenu.quickActionsTitle}</h2>
               <div className="menu-action-cards">
-                {quickActions.map((action) => (
-                  <a key={action.kind} className="menu-action-card" href={`#${action.to}`} onClick={(event) => { event.preventDefault(); go(action.to); }}>
-                    <span className="menu-action-icon"><ActionIcon kind={action.kind} /></span>
-                    <span className="menu-action-copy">
-                      <strong>{action.title}</strong>
-                      <small>{action.subtitle}</small>
-                    </span>
-                    <svg className="menu-action-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                      <path d="m9 18 6-6-6-6" />
-                    </svg>
+                {quickActions.map(action => (
+                  <a key={action.kind} className="menu-action-card" href={`#${action.to}`} onClick={(e)=>{e.preventDefault();go(action.to as Route);}}>
+                    <span className="menu-action-icon"><ActionIcon kind={action.kind as ActionKind} /></span>
+                    <span className="menu-action-copy"><strong>{action.title}</strong><small>{action.subtitle}</small></span>
+                    <svg className="menu-action-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
                   </a>
                 ))}
               </div>
             </aside>
           </div>
-
           <footer className="menu-footer">
             <div className="menu-socials" aria-label={t.navigationMenu.socialLabel}>
-              {socialLinks.map((item) => (
-                <a key={item.label} href={item.href} target="_blank" rel="noopener noreferrer" aria-label={`${t.navigationMenu.shareOn} ${item.label}`} title={`${t.navigationMenu.shareOn} ${item.label}`}>
-                  {item.short}
-                </a>
+              {socialLinks.map(item => (
+                <a key={item.label} href={item.href} target="_blank" rel="noopener noreferrer" aria-label={`${t.navigationMenu.shareOn} ${item.label}`} title={`${t.navigationMenu.shareOn} ${item.label}`}>{item.short}</a>
               ))}
             </div>
             <nav className="menu-legal-links" aria-label={t.navigationMenu.legalLabel}>
-              <a href="#/terms" onClick={(event) => { event.preventDefault(); go("/terms"); }}>{t.navigationMenu.terms}</a>
-              <a href="#/privacy" onClick={(event) => { event.preventDefault(); go("/privacy"); }}>{t.navigationMenu.privacy}</a>
-              <a href="#/privacy" onClick={(event) => { event.preventDefault(); go("/privacy"); }}>{t.navigationMenu.cookies}</a>
+              <a href="#/terms" onClick={(e)=>{e.preventDefault();go("/terms");}}>{t.navigationMenu.terms}</a>
+              <a href="#/privacy" onClick={(e)=>{e.preventDefault();go("/privacy");}}>{t.navigationMenu.privacy}</a>
+              <a href="#/privacy" onClick={(e)=>{e.preventDefault();go("/privacy");}}>{t.navigationMenu.cookies}</a>
             </nav>
             <span className="menu-copyright">© {new Date().getFullYear()} Vonix. {t.footer.rights}</span>
           </footer>
