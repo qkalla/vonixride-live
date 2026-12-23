@@ -2307,9 +2307,11 @@ body { background: #ffffff; color: #0b0b0f; }
 }
 
 /* ===== v24: account page ===== */
-.acct-grid { display:grid; grid-template-columns:1fr 1fr; gap:22px; align-items:start; }
-.acct-card { background:#fff; border:1px solid var(--line); border-radius:20px; padding:24px; margin-bottom:20px; }
+.acct-grid { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:22px; align-items:start; }
+.acct-grid > * { min-width:0; }
+.acct-card { background:#fff; border:1px solid var(--line); border-radius:20px; padding:24px; margin-bottom:20px; min-width:0; }
 .acct-card:first-child { display:flex; align-items:center; gap:16px; }
+.acct-card:first-child > div { min-width:0; }
 .acct-avatar { width:56px; height:56px; border-radius:50%; background:#0066ff; color:#fff; display:flex; align-items:center; justify-content:center; font-family:var(--font-display); font-size:20px; flex-shrink:0; }
 .acct-card h2 { font-family:var(--font-display); font-size:22px; letter-spacing:-0.02em; }
 .acct-meta { color:var(--muted); font-size:13.5px; }
@@ -2330,7 +2332,11 @@ body { background: #ffffff; color: #0b0b0f; }
 .acct-role strong { font-size:14.5px; }
 .acct-role span { font-size:12.5px; color:var(--muted); }
 .acct-role em { font-style:normal; color:#0066ff; font-weight:700; margin-top:4px; }
-@media (max-width: 900px) { .acct-grid { grid-template-columns:1fr; } .acct-roles { grid-template-columns:1fr; } }
+@media (max-width: 900px) { .acct-grid { grid-template-columns:minmax(0,1fr); } .acct-roles { grid-template-columns:1fr; } }
+@media (max-width: 480px) {
+  .acct-card:first-child { flex-wrap:wrap; }
+  .acct-edit { margin-left:0; }
+}
 
 /* ===== v25: partner onboarding wizard ===== */
 .join-hero { padding-bottom:0; }

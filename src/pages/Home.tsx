@@ -23,7 +23,7 @@ export function HomePage({ navigate }: { navigate: (r: Route) => void }) {
 
   const CARDS: { to: Route; img: string }[] = [
     { to: "/services/rides", img: "/cab.png" },
-    { to: "/food", img: "/Livraison chaleureuse à domicile.png" },
+    { to: "/food", img: "/images/food.jpg" },
     { to: "/services/orders", img: "/grocery.png" },
     { to: "/services/courier", img: "/deliervy.png" },
     { to: "/services/cargo", img: "/cargo.png" },
@@ -122,7 +122,7 @@ export function HomePage({ navigate }: { navigate: (r: Route) => void }) {
                 key: "food",
                 title: t.svc.food.title,
                 text: t.svc.food.text,
-                img: "/Livraison chaleureuse à domicile.png",
+                img: "/images/food.jpg",
                 to: "/services/orders",
               },
               {
@@ -136,7 +136,7 @@ export function HomePage({ navigate }: { navigate: (r: Route) => void }) {
                 key: "merchant",
                 title: `${t.earn.groups.restaurants.title} · ${t.earn.groups.fleet.title}`,
                 text: t.earn.groups.restaurants.text,
-                img: "/art-5.png",
+                img: "/shoopss.jpg",
                 to: "/earn/restaurants",
               },
             ].map((card) => (
