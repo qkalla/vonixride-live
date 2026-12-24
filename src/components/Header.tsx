@@ -83,7 +83,9 @@ export function Header({ route, navigate }: { route: Route; navigate: (r: Route)
   useEffect(() => {
     if (!panelSection) return;
     const onDown = (e: MouseEvent) => {
-      if (!(e.target as HTMLElement).closest(".vn-header")) setPanelSection(null);
+      // The panel is portaled to <body>, so it lives outside .vn-header —
+      // clicks inside it must count as "inside" or links die on mousedown.
+      if (!(e.target as HTMLElement).closest(".vn-header, .vn-panel-wrap")) setPanelSection(null);
     };
     const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") setPanelSection(null); };
     document.addEventListener("mousedown", onDown);

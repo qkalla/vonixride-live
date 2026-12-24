@@ -38,8 +38,11 @@ function cleanPath(path: string): string {
 
 function parseRoute(): Route {
   // Legacy hash links (#/food) win when present so old shared URLs keep working.
+  // Only hashes that look like routes ("#/x" or "#x" is NOT enough — bare
+  // in-page anchors like "#download" must not hijack navigation) count:
+  // the part after "#" must start with "/".
   const h = window.location.hash.replace(/^#/, "");
-  if (h) {
+  if (h.startsWith("/")) {
     const hp = cleanPath(h);
     if ((VALID as string[]).includes(hp)) return hp as Route;
   }
@@ -51,8 +54,11 @@ export function useHashRoute(): [Route, (r: Route) => void] {
   const [route, setRoute] = useState<Route>(parseRoute);
   useEffect(() => {
     const onChange = () => {
-      setRoute(parseRoute());
-      window.scrollTo({ top: 0 });
+      setRoute((prev) => {
+        const next = parseRoute();
+        if (next !== prev) window.scrollTo({ top: 0 });
+        return next;
+      });
     };
     window.addEventListener("hashchange", onChange);
     window.addEventListener("popstate", onChange);

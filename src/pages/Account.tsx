@@ -27,7 +27,7 @@ export function AccountPage({ navigate }: { navigate: (r: Route) => void }) {
                 <h2>{a.name}</h2>
                 <p className="acct-meta">{a.phone} · {a.memberSince}</p>
               </div>
-              <button className="btn btn-ghost acct-edit">{a.edit}</button>
+              <button className="btn btn-ghost acct-edit" onClick={() => go("/download")}>{a.edit}</button>
             </Reveal>
 
             <Reveal className="acct-card">
@@ -80,7 +80,7 @@ export function AccountPage({ navigate }: { navigate: (r: Route) => void }) {
             </Reveal>
 
             <Reveal className="acct-card">
-              <button className="btn btn-ghost" style={{ width: "100%" }}>{a.signOut}</button>
+              <button className="btn btn-ghost" style={{ width: "100%" }} onClick={() => go("/")}>{a.signOut}</button>
             </Reveal>
           </div>
         </div>
