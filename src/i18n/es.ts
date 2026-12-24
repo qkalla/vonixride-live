@@ -1190,6 +1190,8 @@ export const es = {
       "Churchkhela",
     ],
     "dishesTitle": "Inspiración para esta noche",
+    "orderBox": "Pedir caja",
+    "photoCredits": "Créditos de fotos",
     "recipe": {
       "title": "Receta",
       "ingredients": "Ingredientes",
@@ -1202,7 +1204,7 @@ export const es = {
         "title": "Bandeja de khorovats",
         "text": "Carnes a la parrilla de carbón con lavash y hierbas",
         "price": "desde 4.500 ֏",
-        "img": "/categories/food/steaks.png",
+        "img": "khorovats",
         "tags": ["parrilla", "carne", "cena"],
         "recipe": {
           "ingredients": [
@@ -1224,7 +1226,7 @@ export const es = {
         "title": "Khachapuri de Adjaruli",
         "text": "Yema de huevo, mantequilla y bote de queso derretido",
         "price": "desde 1.800 ֏",
-        "img": "/categories/food/khachapuri.png",
+        "img": "khachapuri",
         "tags": ["queso", "pan", "cena"],
         "recipe": {
           "ingredients": [
@@ -1246,7 +1248,8 @@ export const es = {
         "title": "Caja de mercado fresco",
         "text": "Productos de temporada de SAS y la ciudad de Ereván",
         "price": "desde 3,200 ֏",
-        "img": "/grocery.png",
+        "img": "market-box",
+        "cta": "order",
         "tags": ["mercado", "fresh", "vegetarian"],
         "recipe": {
           "ingredients": [
@@ -1267,7 +1270,8 @@ export const es = {
       {
         "title": "Lahmacún",
         "text": "Pan plano delgado de carne especiada del horno de leña",
-        "img": "/images/food.jpg",
+        "img": "lahmajun",
+        "price": "desde 500 ֏",
         "tags": ["pan plano", "carne", "comida callejera"],
         "recipe": {
           "ingredients": [
@@ -1288,7 +1292,8 @@ export const es = {
       {
         "title": "Dolma",
         "text": "Hojas de parra rellenas de arroz, carne y hierbas",
-        "img": "/images/market.jpg",
+        "img": "dolma",
+        "price": "desde 1.200 ֏",
         "tags": ["vegetarian", "arroz", "cena"],
         "recipe": {
           "ingredients": [
@@ -1309,7 +1314,8 @@ export const es = {
       {
         "title": "Envolturas de lavash",
         "text": "Carne y verduras a la parrilla envueltas en lavash",
-        "img": "/fooody.jpg",
+        "img": "lavash-wraps",
+        "price": "desde 2.800 ֏",
         "tags": ["envolver", "carne", "quick"],
         "recipe": {
           "ingredients": [
@@ -1330,7 +1336,8 @@ export const es = {
       {
         "title": "Plato de basturma y queso",
         "text": "Carne de res secada al aire, queso añejo y nueces",
-        "img": "/images/market.jpg",
+        "img": "basturma",
+        "price": "desde 3.500 ֏",
         "tags": ["aperitivo", "carne", "queso"],
         "recipe": {
           "ingredients": [
@@ -1351,7 +1358,8 @@ export const es = {
       {
         "title": "Gata y café",
         "text": "Pastel armenio hojaldrado con café armenio",
-        "img": "/fooody.jpg",
+        "img": "gata",
+        "price": "desde 900 ֏",
         "tags": ["postre", "desayuno", "café"],
         "recipe": {
           "ingredients": [
@@ -1372,7 +1380,8 @@ export const es = {
       {
         "title": "Satsivi",
         "text": "Pavo en salsa de nuez y ajo, un clásico de las fiestas",
-        "img": "/images/food.jpg",
+        "img": "satsivi",
+        "price": "desde 4.200 ֏",
         "tags": ["salsa", "aves de corral", "cena"],
         "recipe": {
           "ingredients": [
@@ -1393,7 +1402,8 @@ export const es = {
       {
         "title": "Ensalada de calabaza y nuez",
         "text": "Dulce de calabaza al horno con nueces y granada",
-        "img": "/grocery.png",
+        "img": "pumpkin-salad",
+        "price": "desde 1.500 ֏",
         "tags": ["ensalada", "vegetarian", "lado"],
         "recipe": {
           "ingredients": [

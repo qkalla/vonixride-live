@@ -2,12 +2,49 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { useLang } from "../i18n";
 import { Reveal } from "../components/Reveal";
 import type { Route } from "../router";
+import khorovatsImg from "../assets/inspiration/khorovats.jpg";
+import khachapuriImg from "../assets/inspiration/khachapuri.jpg";
+import marketBoxImg from "../assets/inspiration/market-box.jpg";
+import lahmajunImg from "../assets/inspiration/lahmajun.jpg";
+import dolmaImg from "../assets/inspiration/dolma.jpg";
+import lavashWrapsImg from "../assets/inspiration/lavash-wraps.jpg";
+import basturmaImg from "../assets/inspiration/basturma.jpg";
+import gataImg from "../assets/inspiration/gata.jpg";
+import satsiviImg from "../assets/inspiration/satsivi.jpg";
+import pumpkinSaladImg from "../assets/inspiration/pumpkin-salad.jpg";
+
+const INSPIRATION_IMAGES: Record<string, string> = {
+  khorovats: khorovatsImg,
+  khachapuri: khachapuriImg,
+  "market-box": marketBoxImg,
+  lahmajun: lahmajunImg,
+  dolma: dolmaImg,
+  "lavash-wraps": lavashWrapsImg,
+  basturma: basturmaImg,
+  gata: gataImg,
+  satsivi: satsiviImg,
+  "pumpkin-salad": pumpkinSaladImg,
+};
+
+const PHOTO_CREDITS: { title: string; author: string; license: string; file: string }[] = [
+  { title: "Khorovats on the table", author: "Narek75", license: "CC BY-SA 4.0", file: "Khorovats_on_the_table.jpg" },
+  { title: "Adjaruli khachapuri", author: "rugbyxm", license: "CC BY 2.0", file: "Adjaruli_khachapuri.jpg" },
+  { title: "Fresh fruits and vegetables", author: "Frankie Fouganthin", license: "CC BY-SA 4.0", file: "Fresh_fruits_and_vegetables_in_2020_06.jpg" },
+  { title: "Armenian lahmacun", author: "Benoît Prieur", license: "CC0", file: "Armenian_lahmacun_(1).JPG" },
+  { title: "Dollma me mish të bluar", author: "Gatimet shqiptare", license: "CC BY-SA 4.0", file: "Dollma_me_mish_të_bluar.jpg" },
+  { title: "Handmade Chicken Shawarma Wrap - Lavash", author: "Andy Li", license: "CC0", file: "Handmade_Chicken_Shawarma_Wrap_-_Lavash.jpg" },
+  { title: "Basturma, Gyumri", author: "Tadusj", license: "CC BY-SA 4.0", file: "Basturma_Gyumri.jpg" },
+  { title: "Armenian gata with layers", author: "Armineaghayan", license: "CC BY-SA 4.0", file: "Armenian_gata_with_layers.jpg" },
+  { title: "Satsivi, Restaurant Aragvi", author: "Sandra C from Canada", license: "CC BY-SA 2.0", file: "Satsivi,_Restaurant_Aragvi.jpg" },
+  { title: "Roasted butternut squash plate", author: "Gatorfan252525", license: "CC BY-SA 4.0", file: "Plate_of_diced,_roasted_butternut_squash.jpg" },
+];
 
 type Dish = {
   title: string;
   text: string;
   price?: string;
   img: string;
+  cta?: string;
   tags?: string[];
   recipe?: { ingredients: string[]; steps: string[] };
 };
@@ -170,23 +207,38 @@ export function FoodHubPage({ navigate }: { navigate: (r: Route) => void }) {
         <div className="container">
           <div className="section-head reveal"><h2 className="display">{f.dishesTitle}</h2></div>
           <div className="dish-grid">
-            {dishes.map((d) => (
+            {dishes.map((d) => {
+              const img = INSPIRATION_IMAGES[d.img] ?? d.img;
+              const ctaLabel = d.cta === "order" ? f.orderBox : f.recipe.title;
+              return (
               <Reveal className="dish-card" key={d.title}>
                 <button className="dish-open" onClick={() => setOpenDish(d)} aria-label={`${f.recipe.title}: ${d.title}`}>
-                  <div className="dish-thumb"><img src={d.img} alt={d.title} loading="lazy" /></div>
+                  <div className="dish-thumb"><img src={img} alt={d.title} loading="lazy" decoding="async" /></div>
                   <div className="dish-body">
                     <h3>{d.title}</h3>
                     <p>{d.text}</p>
                     <div className="dish-foot">
                       {d.price ? <strong>{d.price}</strong> : <span />}
-                      <span className="dish-recipe-link">{f.recipe.title} →</span>
+                      <span className="dish-recipe-link">{ctaLabel} →</span>
                     </div>
                   </div>
                 </button>
               </Reveal>
-            ))}
+              );
+            })}
             {dishes.length === 0 && <p className="page-note">{f.search}: “{q}”</p>}
           </div>
+          <details className="photo-credits">
+            <summary>{f.photoCredits}</summary>
+            <ul>
+              {PHOTO_CREDITS.map((c) => (
+                <li key={c.file}>
+                  {c.title} — {c.author}, {c.license},{" "}
+                  <a href={`https://commons.wikimedia.org/wiki/File:${encodeURIComponent(c.file)}`} target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>
+                </li>
+              ))}
+            </ul>
+          </details>
         </div>
       </section>
 
@@ -196,7 +248,7 @@ export function FoodHubPage({ navigate }: { navigate: (r: Route) => void }) {
             <button ref={closeRef} className="recipe-close" onClick={() => setOpenDish(null)} aria-label={f.recipe.close}>
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden><path d="m6 6 12 12M18 6 6 18"/></svg>
             </button>
-            <div className="recipe-hero"><img src={openDish.img} alt={openDish.title} /></div>
+            <div className="recipe-hero"><img src={INSPIRATION_IMAGES[openDish.img] ?? openDish.img} alt={openDish.title} /></div>
             <div className="recipe-body">
               <h2>{openDish.title}</h2>
               <p className="recipe-desc">{openDish.text}</p>

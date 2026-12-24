@@ -1194,6 +1194,8 @@ export const hy = {
       "Չուրչխելա",
     ],
     "dishesTitle": "Այս երեկոյի առաջարկներ",
+    "orderBox": "Պատվերի տուփ",
+    "photoCredits": "Լուսանկարների վարկեր",
     "recipe": {
       "title": "Բաղադրատոմս",
       "ingredients": "Բաղադրամասեր",
@@ -1206,7 +1208,7 @@ export const hy = {
         "title": "Խորովածի տախտակ",
         "text": "Բրնձաթխած միս լավաշի և սերմի հետ",
         "price": "սկսած 4,500 ֏",
-        "img": "/categories/food/steaks.png",
+        "img": "khorovats",
         "tags": ["գրիլ", "միս", "երեկույթ"],
         "recipe": {
           "ingredients": [
@@ -1228,7 +1230,7 @@ export const hy = {
         "title": "Աջարական խաչափուրի",
         "text": "Բջջի դեղնուց, կարագ եւ հալեցրած պանիր էին",
         "price": "1,800 ֏-ից",
-        "img": "/categories/food/khachapuri.png",
+        "img": "khachapuri",
         "tags": ["պանիր", "հաց", "երեկույթ"],
         "recipe": {
           "ingredients": [
@@ -1250,7 +1252,8 @@ export const hy = {
         "title": "Թարմ շուկայի տուփ",
         "text": "Սեզոնային արտադրություն SAS-ից և Երևանի քաղաքից",
         "price": "սկսած 3,200 ֏",
-        "img": "/grocery.png",
+        "img": "market-box",
+        "cta": "order",
         "tags": ["շուկա", "թարմ", "բուսակեր"],
         "recipe": {
           "ingredients": [
@@ -1271,7 +1274,8 @@ export const hy = {
       {
         "title": "Լահմաջուն",
         "text": "Բարակ սպիրտալով միսով լեփ թխված փայտե վառարանում",
-        "img": "/images/food.jpg",
+        "img": "lahmajun",
+        "price": "սկսած 500 ֏",
         "tags": ["հացապանիք", "միս", "փողոցի սնունդ"],
         "recipe": {
           "ingredients": [
@@ -1292,7 +1296,8 @@ export const hy = {
       {
         "title": "Դոլմա",
         "text": "Տնակված տաքաբույսեր լցված հանրով, մսով և մրգերով",
-        "img": "/images/market.jpg",
+        "img": "dolma",
+        "price": "սկսած 1,200 ֏",
         "tags": ["բուսակեր", "ձավար", "երեկույթ"],
         "recipe": {
           "ingredients": [
@@ -1313,7 +1318,8 @@ export const hy = {
       {
         "title": "Լավաշի շերտեր",
         "text": "Շոգոնած միս և բանջարեղեն լուլված լավաշում",
-        "img": "/fooody.jpg",
+        "img": "lavash-wraps",
+        "price": "սկսած 2,800 ֏",
         "tags": ["մտնել", "միս", "արագ"],
         "recipe": {
           "ingredients": [
@@ -1334,7 +1340,8 @@ export const hy = {
       {
         "title": "Բաստուրման և պանիր պլան",
         "text": "Օդածածկ տավարի միս, հասունացված պանիր և ընկույզ",
-        "img": "/images/market.jpg",
+        "img": "basturma",
+        "price": "սկսած 3,500 ֏",
         "tags": ["խորտիկ", "միս", "պանիր"],
         "recipe": {
           "ingredients": [
@@ -1355,7 +1362,8 @@ export const hy = {
       {
         "title": "Գաթա և սուրճ",
         "text": "Բարակաշերտ հայկական պահլավա հայկական սուրճով",
-        "img": "/fooody.jpg",
+        "img": "gata",
+        "price": "սկսած 900 ֏",
         "tags": ["խորտիկ", "աճար", "սուրճ"],
         "recipe": {
           "ingredients": [
@@ -1376,7 +1384,8 @@ export const hy = {
       {
         "title": "Սացիվի",
         "text": "Հնդկաձավար ընկույզ-սոխային սոուսում, տոնական դասական",
-        "img": "/images/food.jpg",
+        "img": "satsivi",
+        "price": "սկսած 4,200 ֏",
         "tags": ["սոուս", "թռչնարտուկ", "երեկույթ"],
         "recipe": {
           "ingredients": [
@@ -1397,7 +1406,8 @@ export const hy = {
       {
         "title": "Դդում և ընկուզի салատ",
         "text": "Քաղցր թխված դդում ընկույզով և նուռով",
-        "img": "/grocery.png",
+        "img": "pumpkin-salad",
+        "price": "սկսած 1,500 ֏",
         "tags": ["սալաթ", "բուսակեր", "կողմ"],
         "recipe": {
           "ingredients": [

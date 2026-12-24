@@ -1199,6 +1199,8 @@ export const fr = {
       "Churchkhela",
     ],
     "dishesTitle": "L'inspiration du soir",
+    "orderBox": "Commander le panier",
+    "photoCredits": "Crédits photo",
     "recipe": {
       "title": "Recette",
       "ingredients": "Ingrédients",
@@ -1211,7 +1213,7 @@ export const fr = {
         "title": "Assiette de khorovats",
         "text": "Viandes grillées au charbon avec lavash et herbes",
         "price": "à partir de 4 500 ֏",
-        "img": "/categories/food/steaks.png",
+        "img": "khorovats",
         "tags": ["gril", "viande", "dîner"],
         "recipe": {
           "ingredients": [
@@ -1233,7 +1235,7 @@ export const fr = {
         "title": "Khachapuri adjarien",
         "text": "Jaune d'œuf, beurre et bateau de fromage fondu",
         "price": "à partir de 1 800 ֏",
-        "img": "/categories/food/khachapuri.png",
+        "img": "khachapuri",
         "tags": ["fromage", "pain", "dîner"],
         "recipe": {
           "ingredients": [
@@ -1255,7 +1257,8 @@ export const fr = {
         "title": "Boîte de marché frais",
         "text": "Produits de saison de SAS & de la ville de Yerevan",
         "price": "à partir de 3 200 ֏",
-        "img": "/grocery.png",
+        "img": "market-box",
+        "cta": "order",
         "tags": ["marché", "frais", "végétarien"],
         "recipe": {
           "ingredients": [
@@ -1276,7 +1279,8 @@ export const fr = {
       {
         "title": "Lahmajun",
         "text": "Pain plat fin à la viande épicée du four à bois",
-        "img": "/images/food.jpg",
+        "img": "lahmajun",
+        "price": "à partir de 500 ֏",
         "tags": ["pain plat", "viande", "nourriture de rue"],
         "recipe": {
           "ingredients": [
@@ -1297,7 +1301,8 @@ export const fr = {
       {
         "title": "Dolma",
         "text": "Feuilles de vigne farcies de riz, de viande et d'herbes",
-        "img": "/images/market.jpg",
+        "img": "dolma",
+        "price": "à partir de 1 200 ֏",
         "tags": ["végétarien", "riz", "dîner"],
         "recipe": {
           "ingredients": [
@@ -1318,7 +1323,8 @@ export const fr = {
       {
         "title": "Wraps de lavash",
         "text": "Viande et légumes grillés roulés dans du lavash",
-        "img": "/fooody.jpg",
+        "img": "lavash-wraps",
+        "price": "à partir de 2 800 ֏",
         "tags": ["envelopper", "viande", "rapide"],
         "recipe": {
           "ingredients": [
@@ -1339,7 +1345,8 @@ export const fr = {
       {
         "title": "Assiette de basturma et de fromage",
         "text": "Bœuf séché à l'air, fromage affiné et noix",
-        "img": "/images/market.jpg",
+        "img": "basturma",
+        "price": "à partir de 3 500 ֏",
         "tags": ["en-cas", "viande", "fromage"],
         "recipe": {
           "ingredients": [
@@ -1360,7 +1367,8 @@ export const fr = {
       {
         "title": "Gata & café",
         "text": "Pâtisserie arménienne feuilletée avec café arménien",
-        "img": "/fooody.jpg",
+        "img": "gata",
+        "price": "à partir de 900 ֏",
         "tags": ["dessert", "petit déjeuner", "café"],
         "recipe": {
           "ingredients": [
@@ -1381,7 +1389,8 @@ export const fr = {
       {
         "title": "Satsivi",
         "text": "Dinde à la sauce aux noix et à l'ail, un classique des fêtes",
-        "img": "/images/food.jpg",
+        "img": "satsivi",
+        "price": "à partir de 4 200 ֏",
         "tags": ["sauce", "volaille", "dîner"],
         "recipe": {
           "ingredients": [
@@ -1402,7 +1411,8 @@ export const fr = {
       {
         "title": "Salade de potiron et de noix",
         "text": "Citrouille douce cuite avec des noix et de la grenade",
-        "img": "/grocery.png",
+        "img": "pumpkin-salad",
+        "price": "à partir de 1 500 ֏",
         "tags": ["salade", "végétarien", "côté"],
         "recipe": {
           "ingredients": [

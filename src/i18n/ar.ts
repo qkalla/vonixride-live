@@ -1133,6 +1133,8 @@ export const ar = {
       "تشورتشيلا",
     ],
     "dishesTitle": "إلهام هذه الليلة",
+    "orderBox": "صندوق الطلب",
+    "photoCredits": "مصادر الصور",
     "recipe": {
       "title": "وصفة",
       "ingredients": "المكونات",
@@ -1145,7 +1147,7 @@ export const ar = {
         "title": "صحن خوروفياتس",
         "text": "لحوم مشوية على الفحم مع الخبز الأرمني والأعشاب",
         "price": "من 4,500 ֏",
-        "img": "/categories/food/steaks.png",
+        "img": "khorovats",
         "tags": ["شواية", "لحم", "عشاء"],
         "recipe": {
           "ingredients": [
@@ -1167,7 +1169,7 @@ export const ar = {
         "title": "آجارولي خاشابوري",
         "text": "صفار البيض والزبدة وقارب الجبن المذاب",
         "price": "من 1,800 ֏",
-        "img": "/categories/food/khachapuri.png",
+        "img": "khachapuri",
         "tags": ["جبن", "خبز", "عشاء"],
         "recipe": {
           "ingredients": ["عجين دقيق القمح، 500 غ", "جبن سولوغوني، 300 غ", "صفار البيض", "زبدة", "فلفل أسود"],
@@ -1183,7 +1185,8 @@ export const ar = {
         "title": "صندوق السوق الطازج",
         "text": "الخضروات الموسمية من SAS ومدينة يريفان",
         "price": "من 3,200 ֏",
-        "img": "/grocery.png",
+        "img": "market-box",
+        "cta": "order",
         "tags": ["سوق", "طازج", "نباتي"],
         "recipe": {
           "ingredients": [
@@ -1204,7 +1207,8 @@ export const ar = {
       {
         "title": "لحماجون",
         "text": "خبز مسطح من اللحم المتبل الرقيق من الفرن الخشبي",
-        "img": "/images/food.jpg",
+        "img": "lahmajun",
+        "price": "من 500 ֏",
         "tags": ["خبز مسطح", "لحم", "طعام الشارع"],
         "recipe": {
           "ingredients": [
@@ -1225,7 +1229,8 @@ export const ar = {
       {
         "title": "محشي",
         "text": "ورق عنب محشي بالأرز واللحم والأعشاب",
-        "img": "/images/market.jpg",
+        "img": "dolma",
+        "price": "من 1,200 ֏",
         "tags": ["نباتي", "أرز", "عشاء"],
         "recipe": {
           "ingredients": [
@@ -1246,7 +1251,8 @@ export const ar = {
       {
         "title": "لفائف لافاش",
         "text": "اللحم المشوي والخضروات الملفوفة في خبز اللافاش",
-        "img": "/fooody.jpg",
+        "img": "lavash-wraps",
+        "price": "من 2,800 ֏",
         "tags": ["لف", "لحم", "سريع"],
         "recipe": {
           "ingredients": [
@@ -1267,7 +1273,8 @@ export const ar = {
       {
         "title": "طبق باستورما وجبن",
         "text": "لحم بقري مجفف في الهواء، جبن معتق وجوز",
-        "img": "/images/market.jpg",
+        "img": "basturma",
+        "price": "من 3,500 ֏",
         "tags": ["وجبة خفيفة", "لحم", "جبن"],
         "recipe": {
           "ingredients": [
@@ -1288,7 +1295,8 @@ export const ar = {
       {
         "title": "جاتا والقهوة",
         "text": "فطيرة أرمنية هشة مع القهوة الأرمنية",
-        "img": "/fooody.jpg",
+        "img": "gata",
+        "price": "من 900 ֏",
         "tags": ["حلوى", "الإفطار", "قهوة"],
         "recipe": {
           "ingredients": [
@@ -1309,7 +1317,8 @@ export const ar = {
       {
         "title": "ساتسيفي",
         "text": "ديك رومي في صلصة الجوز والثوم، كلاسيكية عطلة",
-        "img": "/images/food.jpg",
+        "img": "satsivi",
+        "price": "من 4,200 ֏",
         "tags": ["صلصة", "الدواجن", "عشاء"],
         "recipe": {
           "ingredients": [
@@ -1330,7 +1339,8 @@ export const ar = {
       {
         "title": "سلطة اليقطين والجوز",
         "text": "يقطين مخبوز حلو بالجوز والرمان",
-        "img": "/grocery.png",
+        "img": "pumpkin-salad",
+        "price": "من 1,500 ֏",
         "tags": ["سلطة", "نباتي", "جانب"],
         "recipe": {
           "ingredients": [

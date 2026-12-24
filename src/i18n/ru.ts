@@ -1153,6 +1153,8 @@ export const ru = {
       "Чурчхела",
     ],
     "dishesTitle": "Идеи на вечер",
+    "orderBox": "Заказать набор",
+    "photoCredits": "Авторы фотографий",
     "recipe": {
       "title": "Рецепт",
       "ingredients": "Ингредиенты",
@@ -1165,7 +1167,7 @@ export const ru = {
         "title": "Блюдо с хоровац",
         "text": "Мясо, приготовленное на угольном гриле, с лавашем и зеленью",
         "price": "от 4 500 ֏",
-        "img": "/categories/food/steaks.png",
+        "img": "khorovats",
         "tags": ["гриль", "мясо", "ужин"],
         "recipe": {
           "ingredients": [
@@ -1187,7 +1189,7 @@ export const ru = {
         "title": "Аджарули хачапури",
         "text": "Яичный желток, масло и растопленный сыр в лодочке",
         "price": "от 1 800 ֏",
-        "img": "/categories/food/khachapuri.png",
+        "img": "khachapuri",
         "tags": ["сыр", "хлеб", "ужин"],
         "recipe": {
           "ingredients": [
@@ -1209,7 +1211,8 @@ export const ru = {
         "title": "Коробка с свежими продуктами",
         "text": "Сезонные продукты от SAS и Ереван Сити",
         "price": "от 3 200 ֏",
-        "img": "/grocery.png",
+        "img": "market-box",
+        "cta": "order",
         "tags": ["рынок", "свежий", "вегетарианец"],
         "recipe": {
           "ingredients": [
@@ -1230,7 +1233,8 @@ export const ru = {
       {
         "title": "Лахмаджун",
         "text": "Тонкий пряный мясной лепёшки из дровяной печи",
-        "img": "/images/food.jpg",
+        "img": "lahmajun",
+        "price": "от 500 ֏",
         "tags": ["лепешка", "мясо", "уличная еда"],
         "recipe": {
           "ingredients": [
@@ -1251,7 +1255,8 @@ export const ru = {
       {
         "title": "Долма",
         "text": "Виноградные листья, нафаршированные рисом, мясом и травами",
-        "img": "/images/market.jpg",
+        "img": "dolma",
+        "price": "от 1 200 ֏",
         "tags": ["вегетарианец", "рис", "ужин"],
         "recipe": {
           "ingredients": [
@@ -1272,7 +1277,8 @@ export const ru = {
       {
         "title": "Лавашные рулеты",
         "text": "Жареное мясо и овощи, завернутые в лаваш",
-        "img": "/fooody.jpg",
+        "img": "lavash-wraps",
+        "price": "от 2 800 ֏",
         "tags": ["заворачивать", "мясо", "быстрый"],
         "recipe": {
           "ingredients": [
@@ -1293,7 +1299,8 @@ export const ru = {
       {
         "title": "Тарелка с бастурмой и сыром",
         "text": "Вяленая говядина, выдержанный сыр и грецкие орехи",
-        "img": "/images/market.jpg",
+        "img": "basturma",
+        "price": "от 3 500 ֏",
         "tags": ["перекус", "мясо", "сыр"],
         "recipe": {
           "ingredients": [
@@ -1314,7 +1321,8 @@ export const ru = {
       {
         "title": "Гата и кофе",
         "text": "Слоёная армянская выпечка с армянским кофе",
-        "img": "/fooody.jpg",
+        "img": "gata",
+        "price": "от 900 ֏",
         "tags": ["десерт", "завтрак", "кофе"],
         "recipe": {
           "ingredients": [
@@ -1335,7 +1343,8 @@ export const ru = {
       {
         "title": "Сациви",
         "text": "Индейка в орехово-чесночном соусе, праздничная классика",
-        "img": "/images/food.jpg",
+        "img": "satsivi",
+        "price": "от 4 200 ֏",
         "tags": ["соус", "домашняя птица", "ужин"],
         "recipe": {
           "ingredients": [
@@ -1356,7 +1365,8 @@ export const ru = {
       {
         "title": "Салат из тыквы и грецких орехов",
         "text": "Сладкая запечённая тыква с грецкими орехами и гранатом",
-        "img": "/grocery.png",
+        "img": "pumpkin-salad",
+        "price": "от 1 500 ֏",
         "tags": ["салат", "вегетарианец", "бок"],
         "recipe": {
           "ingredients": [

@@ -1,4 +1,5 @@
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import { createPortal } from "react-dom";
 import { useLang } from "../i18n";
 import { LangSwitcher } from "./LangSwitcher";
 import type { Route } from "../router";
@@ -31,12 +32,21 @@ function ActionIcon({ kind }: { kind: ActionKind }) {
   );
 }
 
+function Chevron({ open }: { open?: boolean }) {
+  return (
+    <svg className={`vn-chevron${open ? " open" : ""}`} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="m6 9 6 6 6-6" />
+    </svg>
+  );
+}
+
 export function Header({ route, navigate }: { route: Route; navigate: (r: Route) => void }) {
   const { t } = useLang();
   const [scrolled, setScrolled] = useState(false);
-  const [menuOpen, setMenuOpen] = useState(false);
-  const [servicesOpen, setServicesOpen] = useState(false);
-  const [activeSection, setActiveSection] = useState<MenuSection>("services");
+  const [drawerOpen, setDrawerOpen] = useState(false);
+  const [panelSection, setPanelSection] = useState<MenuSection | null>(null);
+  const [openSection, setOpenSection] = useState<MenuSection | null>(null);
+  const drawerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -46,38 +56,47 @@ export function Header({ route, navigate }: { route: Route; navigate: (r: Route)
   }, []);
 
   useEffect(() => {
-    setMenuOpen(false);
-    setServicesOpen(false);
+    setDrawerOpen(false);
+    setPanelSection(null);
+    setOpenSection(null);
   }, [route]);
 
+  // Lock page scroll while the mobile drawer is open.
   useEffect(() => {
-    if (!servicesOpen) return;
-    const onDown = (e: MouseEvent) => {
-      if (!(e.target as HTMLElement).closest(".nav-drop")) setServicesOpen(false);
+    if (!drawerOpen) return;
+    const root = document.documentElement;
+    const prevRoot = root.style.overflow;
+    const prevBody = document.body.style.overflow;
+    root.style.overflow = "hidden";
+    document.body.style.overflow = "hidden";
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") setDrawerOpen(false); };
+    document.addEventListener("keydown", onKey);
+    drawerRef.current?.querySelector<HTMLElement>("button")?.focus();
+    return () => {
+      root.style.overflow = prevRoot;
+      document.body.style.overflow = prevBody;
+      document.removeEventListener("keydown", onKey);
     };
-    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") setServicesOpen(false); };
+  }, [drawerOpen]);
+
+  // Close the desktop panel on outside click / Escape.
+  useEffect(() => {
+    if (!panelSection) return;
+    const onDown = (e: MouseEvent) => {
+      if (!(e.target as HTMLElement).closest(".vn-header")) setPanelSection(null);
+    };
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") setPanelSection(null); };
     document.addEventListener("mousedown", onDown);
     document.addEventListener("keydown", onKey);
     return () => {
       document.removeEventListener("mousedown", onDown);
       document.removeEventListener("keydown", onKey);
     };
-  }, [servicesOpen]);
-
-  useEffect(() => {
-    if (!menuOpen) return;
-    const prev = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") setMenuOpen(false); };
-    document.addEventListener("keydown", onKey);
-    return () => {
-      document.body.style.overflow = prev;
-      document.removeEventListener("keydown", onKey);
-    };
-  }, [menuOpen]);
+  }, [panelSection]);
 
   const go = (to: Route) => {
-    setMenuOpen(false);
+    setDrawerOpen(false);
+    setPanelSection(null);
     navigate(to);
     window.scrollTo({ top: 0, left: 0 });
   };
@@ -144,94 +163,153 @@ export function Header({ route, navigate }: { route: Route; navigate: (r: Route)
     { label: "X", short: "𝕏", href: `https://twitter.com/intent/tweet?url=${encodeURIComponent("https://vonixride.live")}` },
   ];
 
+  const renderLinks = (section: MenuSection) =>
+    links[section].map((item) => (
+      <a
+        key={`${item.label}-${item.to}`}
+        href={`#${item.to}`}
+        className={route === item.to ? "active" : undefined}
+        onClick={(e) => { e.preventDefault(); go(item.to); }}
+      >
+        <span className="vn-link-title">{item.label}</span>
+      </a>
+    ));
+
+  const renderQuickActions = (compact = false) => (
+    <div className={`vn-actions-list${compact ? " compact" : ""}`}>
+      {quickActions.map((action) => (
+        <a key={action.kind} className="vn-action" href={`#${action.to}`} onClick={(e) => { e.preventDefault(); go(action.to as Route); }}>
+          <span className="vn-action-icon"><ActionIcon kind={action.kind as ActionKind} /></span>
+          <span className="vn-action-copy">
+            <strong>{action.title}</strong>
+            {!compact && <small>{action.subtitle}</small>}
+          </span>
+          <Chevron />
+        </a>
+      ))}
+    </div>
+  );
+
+  const activeSection = panelSection;
+
   return (
-    <header className={`nav${scrolled ? " scrolled" : ""}`}>
-      <div className="container nav-inner">
+    <header className={`nav vn-header${scrolled ? " scrolled" : ""}`}>
+      <div className="container vn-topbar">
         <Brand />
-        <nav className="nav-links" aria-label={t.navigationMenu.tabs.services}>
-          <div className={`nav-drop${servicesOpen ? " open" : ""}`}>
+        <nav className="vn-links" aria-label={t.nav.services}>
+          {sections.map((section) => (
             <button
-              className="nav-drop-btn"
-              aria-expanded={servicesOpen}
+              key={section.id}
+              type="button"
+              className={`vn-link-btn${activeSection === section.id ? " active" : ""}`}
+              aria-expanded={activeSection === section.id}
               aria-haspopup="true"
-              onClick={() => setServicesOpen((v) => !v)}
+              onClick={() => setPanelSection((v) => (v === section.id ? null : section.id))}
             >
-              {t.nav.services}
+              <span className="vn-link-label">{section.label}</span>
+              <Chevron open={activeSection === section.id} />
             </button>
-            <div className="nav-drop-menu">
-              <div className="menu-card">
-                {links.services.map((item) => (
-                  <a
-                    key={`${item.label}-${item.to}`}
-                    href={`#${item.to}`}
-                    className={route === item.to ? "active" : undefined}
-                    onClick={(e) => { e.preventDefault(); setServicesOpen(false); go(item.to); }}
-                  >
-                    <span className="menu-item-title">{item.label}</span>
-                  </a>
-                ))}
-              </div>
-            </div>
-          </div>
+          ))}
         </nav>
-        <div className="nav-actions">
-          <a className="nav-cta" href="#/download" onClick={(e) => { e.preventDefault(); go("/download"); }}>{t.nav.getApp}</a>
+        <div className="vn-actions">
           <LangSwitcher />
-          <button className="burger" onClick={() => setMenuOpen(true)} aria-label={t.nav.menu} aria-expanded={menuOpen} aria-controls="site-navigation">
-            <span/><span/><span/>
+          <a className="vn-cta" href="#/download" onClick={(e) => { e.preventDefault(); go("/download"); }}>{t.nav.getApp}</a>
+          <button
+            type="button"
+            className="vn-burger"
+            onClick={() => setDrawerOpen(true)}
+            aria-label={t.nav.menu}
+            aria-expanded={drawerOpen}
+            aria-controls="vn-drawer"
+          >
+            <span /><span /><span />
           </button>
         </div>
       </div>
-      {menuOpen && (
-        <div className="menu-overlay" id="site-navigation" role="dialog" aria-modal="true" aria-label={t.nav.menu}>
-          <div className="menu-topbar">
-            <Brand onClick={() => go("/")} />
-            <div className="menu-top-actions">
-              <LangSwitcher />
-              <a className="menu-quick-link" href="#/download" onClick={(e) => { e.preventDefault(); go("/download"); }}>{t.nav.getApp}</a>
-              <button type="button" className="menu-close" aria-label={t.nav.close} onClick={() => setMenuOpen(false)}>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
-              </button>
-            </div>
-          </div>
-          <div className="menu-body">
-            {sections.map(section => (
-              <details key={section.id} open={activeSection===section.id} onToggle={() => setActiveSection(section.id)} className="menu-section-accordion">
-                <summary className="menu-section-summary">{section.label}</summary>
-                <div className="menu-links-grid">
-                  {links[section.id].map(item => (
-                    <a key={`${item.label}-${item.to}`} href={`#${item.to}`} onClick={(e)=>{e.preventDefault();go(item.to);}}>{item.label}</a>
-                  ))}
-                </div>
-              </details>
-            ))}
-            <aside className="menu-actions-panel" aria-label={t.navigationMenu.quickActionsTitle}>
-              <h2>{t.navigationMenu.quickActionsTitle}</h2>
-              <div className="menu-action-cards">
-                {quickActions.map(action => (
-                  <a key={action.kind} className="menu-action-card" href={`#${action.to}`} onClick={(e)=>{e.preventDefault();go(action.to as Route);}}>
-                    <span className="menu-action-icon"><ActionIcon kind={action.kind as ActionKind} /></span>
-                    <span className="menu-action-copy"><strong>{action.title}</strong><small>{action.subtitle}</small></span>
-                    <svg className="menu-action-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
-                  </a>
-                ))}
+
+      {/* Desktop mega-menu: centered auto-height panel under the bar */}
+      {activeSection && createPortal(
+        <div className="vn-panel-wrap">
+          <div className="vn-backdrop" onClick={() => setPanelSection(null)} aria-hidden="true" />
+          <div className="vn-panel" role="menu" aria-label={sections.find((s) => s.id === activeSection)?.label}>
+            <div className="vn-panel-inner">
+              <div className="vn-panel-main">
+                <h2 className="vn-panel-title">{sections.find((s) => s.id === activeSection)?.label}</h2>
+                <div className="vn-panel-links">{renderLinks(activeSection)}</div>
               </div>
-            </aside>
-          </div>
-          <footer className="menu-footer">
-            <div className="menu-socials" aria-label={t.navigationMenu.socialLabel}>
-              {socialLinks.map(item => (
-                <a key={item.label} href={item.href} target="_blank" rel="noopener noreferrer" aria-label={`${t.navigationMenu.shareOn} ${item.label}`} title={`${t.navigationMenu.shareOn} ${item.label}`}>{item.short}</a>
-              ))}
+              <aside className="vn-panel-side" aria-label={t.navigationMenu.quickActionsTitle}>
+                <h3 className="vn-panel-side-title">{t.navigationMenu.quickActionsTitle}</h3>
+                {renderQuickActions(true)}
+              </aside>
             </div>
-            <nav className="menu-legal-links" aria-label={t.navigationMenu.legalLabel}>
-              <a href="#/terms" onClick={(e)=>{e.preventDefault();go("/terms");}}>{t.navigationMenu.terms}</a>
-              <a href="#/privacy" onClick={(e)=>{e.preventDefault();go("/privacy");}}>{t.navigationMenu.privacy}</a>
-              <a href="#/privacy" onClick={(e)=>{e.preventDefault();go("/privacy");}}>{t.navigationMenu.cookies}</a>
-            </nav>
-            <span className="menu-copyright">© {new Date().getFullYear()} Vonix. {t.footer.rights}</span>
-          </footer>
-        </div>
+          </div>
+        </div>,
+        document.body,
+      )}
+
+      {/* Mobile / tablet drawer */}
+      {drawerOpen && createPortal(
+        <div className="vn-drawer-wrap">
+          <div className="vn-backdrop vn-backdrop-dark" onClick={() => setDrawerOpen(false)} aria-hidden="true" />
+          <div className="vn-drawer" id="vn-drawer" role="dialog" aria-modal="true" aria-label={t.nav.menu} ref={drawerRef}>
+            <div className="vn-drawer-top">
+              <Brand onClick={() => go("/")} />
+              <div className="vn-drawer-top-actions">
+                <LangSwitcher />
+                <a className="vn-drawer-cta" href="#/download" onClick={(e) => { e.preventDefault(); go("/download"); }}>{t.nav.getApp}</a>
+                <button type="button" className="vn-drawer-close" aria-label={t.nav.close} onClick={() => setDrawerOpen(false)}>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" /></svg>
+                </button>
+              </div>
+            </div>
+            <div className="vn-drawer-scroll">
+              <div className="vn-drawer-fill">
+                <nav className="vn-accordion" aria-label={t.navigationMenu.menuTitle}>
+                  {sections.map((section) => {
+                    const open = openSection === section.id;
+                    return (
+                      <div key={section.id} className={`vn-acc${open ? " open" : ""}`}>
+                        <button
+                          type="button"
+                          className="vn-acc-btn"
+                          aria-expanded={open}
+                          aria-controls={`vn-acc-${section.id}`}
+                          onClick={() => setOpenSection((v) => (v === section.id ? null : section.id))}
+                        >
+                          <span>{section.label}</span>
+                          <Chevron open={open} />
+                        </button>
+                        <div className="vn-acc-panel" id={`vn-acc-${section.id}`}>
+                          <div className="vn-acc-inner">
+                            <div className="vn-acc-links">{renderLinks(section.id)}</div>
+                          </div>
+                        </div>
+                      </div>
+                    );
+                  })}
+                </nav>
+                <aside className="vn-getstarted" aria-label={t.navigationMenu.quickActionsTitle}>
+                  <h2 className="vn-getstarted-title">{t.navigationMenu.quickActionsTitle}</h2>
+                  {renderQuickActions()}
+                </aside>
+                <footer className="vn-drawer-footer">
+                  <div className="vn-drawer-socials" aria-label={t.navigationMenu.socialLabel}>
+                    {socialLinks.map((item) => (
+                      <a key={item.label} href={item.href} target="_blank" rel="noopener noreferrer" aria-label={`${t.navigationMenu.shareOn} ${item.label}`} title={`${t.navigationMenu.shareOn} ${item.label}`}>{item.short}</a>
+                    ))}
+                  </div>
+                  <nav className="vn-drawer-legal" aria-label={t.navigationMenu.legalLabel}>
+                    <a href="#/terms" onClick={(e) => { e.preventDefault(); go("/terms"); }}>{t.navigationMenu.terms}</a>
+                    <a href="#/privacy" onClick={(e) => { e.preventDefault(); go("/privacy"); }}>{t.navigationMenu.privacy}</a>
+                    <a href="#/privacy" onClick={(e) => { e.preventDefault(); go("/privacy"); }}>{t.navigationMenu.cookies}</a>
+                  </nav>
+                  <span className="vn-drawer-copy">© {new Date().getFullYear()} Vonix. {t.footer.rights}</span>
+                </footer>
+              </div>
+            </div>
+          </div>
+        </div>,
+        document.body,
       )}
     </header>
   );
