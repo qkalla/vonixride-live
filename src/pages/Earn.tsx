@@ -6,17 +6,17 @@ type EarnKey = "drivers" | "couriers" | "restaurants" | "fleet";
 const SUB: Record<EarnKey, Route> = { drivers: "/earn/drivers", couriers: "/earn/couriers", restaurants: "/earn/restaurants", fleet: "/earn/fleet" };
 
 const EARN_BANNERS: Record<EarnKey, { img: string; light?: boolean }> = {
-  drivers: { img: "/ride.png" },
-  couriers: { img: "/delivery.png", light: true },
-  restaurants: { img: "/images/food.jpg" },
-  fleet: { img: "/cargo.png", light: true },
+  drivers: { img: "/ride.webp" },
+  couriers: { img: "/delivery.webp", light: true },
+  restaurants: { img: "/images/food.webp" },
+  fleet: { img: "/cargo.webp", light: true },
 };
 
 const EARN_VISUALS: Record<EarnKey, { img: string; tint: string; fit: "art" | "photo" }> = {
-  drivers: { img: "/ride.png", tint: "tint-ride", fit: "photo" },
-  couriers: { img: "/delivery.png", tint: "tint-neutral", fit: "art" },
-  restaurants: { img: "/images/market.jpg", tint: "tint-market", fit: "photo" },
-  fleet: { img: "/cargo.png", tint: "tint-neutral", fit: "art" },
+  drivers: { img: "/ride.webp", tint: "tint-ride", fit: "photo" },
+  couriers: { img: "/delivery.webp", tint: "tint-neutral", fit: "art" },
+  restaurants: { img: "/images/market.webp", tint: "tint-market", fit: "photo" },
+  fleet: { img: "/cargo.webp", tint: "tint-neutral", fit: "art" },
 };
 
 export function EarnPage({ sub, navigate }: { sub?: EarnKey; navigate: (r: Route) => void }) {

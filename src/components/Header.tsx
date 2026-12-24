@@ -7,7 +7,7 @@ import type { Route } from "../router";
 export function Brand({ onClick }: { onClick?: () => void } = {}) {
   return (
     <a className="brand" href="#/" onClick={onClick ? (event) => { event.preventDefault(); onClick(); } : undefined}>
-      <img className="brand-mark" src="/logo.png" alt="Vonix" width={34} height={34} />
+      <img className="brand-mark" src="/logo.webp" alt="Vonix" width={34} height={34} />
       <span className="brand-name">Vonix<em>ride</em></span>
     </a>
   );

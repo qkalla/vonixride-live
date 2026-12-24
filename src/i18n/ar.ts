@@ -484,7 +484,7 @@ export const ar = {
     "rides": {
       "title": "Vonix Rides — سيارات أجرة داخل المدينة ورحلات بين المدن",
       "sub": "احجز رحلة في يريفان أو بين المدن في ثوانٍ. أسعار AMD مسبقة، تتبع السائق مباشرة، وعدة فئات من المركبات.",
-      "img": "/ride.png",
+      "img": "/ride.webp",
       "imgAlt": "رحلة Vonix",
       "points": [
         {
@@ -542,7 +542,7 @@ export const ar = {
     "courier": {
       "title": "Vonix Courier — توصيل سريع بالدراجة النارية",
       "sub": "وثائق ومفاتيح وهدايا وطرود صغيرة يوصّلها سعاة مخصصون عبر يريفان. سريع ومتعقب وبأسعار معقولة.",
-      "img": "/delivery.png",
+      "img": "/delivery.webp",
       "imgAlt": "ساعي دراجة Vonix",
       "points": [
         {
@@ -600,7 +600,7 @@ export const ar = {
     "cargo": {
       "title": "Vonix Cargo — شاحنات صغيرة وشاحنات كبيرة",
       "sub": "توصيلات أعمال ونقل مكاتب وشحنات عبر أرمينيا. من فانات المدينة إلى شاحنات 3.5 طن بسائقين مدرّبين.",
-      "img": "/cargo.png",
+      "img": "/cargo.webp",
       "imgAlt": "شاحنة شحن Vonix",
       "points": [
         {
@@ -1048,12 +1048,12 @@ export const ar = {
       "drivers": {
         "title": "السائقون",
         "text": "قم بنقل الركاب حسب جدولك. أسعار مقدمة، مدفوعات فورية وتوزيع يتوافق مع منطقتك.",
-        "img": "/ride.png",
+        "img": "/ride.webp",
       },
       "couriers": {
         "title": "سعاة الدراجات البخارية",
         "text": "توصيل الطرود في جميع أنحاء المدينة بواسطة دراجة نارية صغيرة. طرق قصيرة، تسليم مؤكّد بالصور وأرباح يومية.",
-        "img": "/delivery.png",
+        "img": "/delivery.webp",
       },
       "restaurants": {
         "title": "المطاعم والمتاجر",
@@ -1063,7 +1063,7 @@ export const ar = {
       "fleet": {
         "title": "مالكو الأساطيل",
         "text": "قائمة بالشاحنات الصغيرة، سبرينتر والشاحنات لأعمال الشحن. مرسلون موثوقون، عمولات شفافة.",
-        "img": "/cargo.png",
+        "img": "/cargo.webp",
       },
     },
     "howTitle": "كيف يعمل الكسب",
@@ -1107,18 +1107,18 @@ export const ar = {
     "search": "ابحث عن مطعم أو طبق أو متجر",
     "categoriesTitle": "بماذا تشتهي؟",
     "cats": [
-      { "title": "مطاعم", "text": "أطباق ساخنة من أفضل مطابخ يريفان", "img": "/fooody.jpg" },
+      { "title": "مطاعم", "text": "أطباق ساخنة من أفضل مطابخ يريفان", "img": "/fooody.webp" },
       {
         "title": "السوق والبقالة",
         "text": "منتجات طازجة وأساسية يومياً",
-        "img": "/grocery.png",
+        "img": "/grocery.webp",
       },
-      { "title": "صيدلية", "text": "أدوية من صيدليات مرخّصة", "img": "/pharma.jpg" },
-      { "title": "ورود وهدايا", "text": "باقات وتغليف هدايا تصل للباب", "img": "/fleure.jpg" },
+      { "title": "صيدلية", "text": "أدوية من صيدليات مرخّصة", "img": "/pharma.webp" },
+      { "title": "ورود وهدايا", "text": "باقات وتغليف هدايا تصل للباب", "img": "/fleure.webp" },
       {
         "title": "متاجر محلية",
         "text": "محلات وأوراش في كل أنحاء المدينة",
-        "img": "/shoopss.jpg",
+        "img": "/shoopss.webp",
       },
     ],
     "popularTitle": "رائج الآن",
@@ -1429,25 +1429,25 @@ export const ar = {
         "id": "driver",
         "title": "سائق",
         "text": "انقل الركاب — رحلات وبين المدن",
-        "img": "/cab.png",
+        "img": "/cab.webp",
       },
       {
         "id": "courier",
         "title": "ساعي",
         "text": "سلّم الطرود بالدراجة النارية",
-        "img": "/deliervy.png",
+        "img": "/deliervy.webp",
       },
       {
         "id": "merchant",
         "title": "مطعم / متجر",
         "text": "بِع الطعام والمنتجات والصيدلية",
-        "img": "/images/food.jpg",
+        "img": "/images/food.webp",
       },
       {
         "id": "fleet",
         "title": "مالك أسطول",
         "text": "فانات وسبريتر وشاحنات",
-        "img": "/cargoo.png",
+        "img": "/cargoo.webp",
       },
     ],
     "steps": ["الدور", "الهاتف", "الرمز", "البيانات", "مركبة / شركة", "المستندات", "تم"],

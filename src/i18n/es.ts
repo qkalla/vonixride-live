@@ -505,7 +505,7 @@ export const es = {
     "rides": {
       "title": "Vonix Rides — taxis urbanos y viajes interurbanos",
       "sub": "Reserva un viaje en Ereván o entre ciudades en segundos. Tarifas en AMD por adelantado, seguimiento del conductor en vivo y varias clases de vehículos.",
-      "img": "/ride.png",
+      "img": "/ride.webp",
       "imgAlt": "Viaje Vonix",
       "points": [
         {
@@ -563,7 +563,7 @@ export const es = {
     "courier": {
       "title": "Vonix Courier — mensajería exprés en moto",
       "sub": "Documentos, llaves, regalos y pequeños paquetes repartidos por Ereván con mensajeros dedicados. Rápido, con seguimiento y asequible.",
-      "img": "/delivery.png",
+      "img": "/delivery.webp",
       "imgAlt": "Mensajero en moto Vonix",
       "points": [
         {
@@ -621,7 +621,7 @@ export const es = {
     "cargo": {
       "title": "Vonix Cargo — furgonetas, sprinters y camiones",
       "sub": "Entregas de empresa, mudanzas de oficinas y carga por toda Armenia. Desde furgonetas urbanas hasta camiones de 3,5 toneladas con conductores formados.",
-      "img": "/cargo.png",
+      "img": "/cargo.webp",
       "imgAlt": "Camión de carga Vonix",
       "points": [
         {
@@ -1090,12 +1090,12 @@ export const es = {
       "drivers": {
         "title": "Conductores",
         "text": "Transporta pasajeros según tu horario. Tarifas por adelantado, pagos instantáneos y despacho que coincide con tu zona.",
-        "img": "/ride.png",
+        "img": "/ride.webp",
       },
       "couriers": {
         "title": "Mensajeros en ciclomotor",
         "text": "Entrega paquetes por la ciudad en motocicleta. Rutas cortas, entregas confirmadas con foto y ganancias diarias.",
-        "img": "/delivery.png",
+        "img": "/delivery.webp",
       },
       "restaurants": {
         "title": "Restaurantes y tiendas",
@@ -1105,7 +1105,7 @@ export const es = {
       "fleet": {
         "title": "Propietarios de flotas",
         "text": "Enumere furgonetas, sprinters y camiones para trabajo de carga. Remitentes verificados, comisiones transparentes.",
-        "img": "/cargo.png",
+        "img": "/cargo.webp",
       },
     },
     "howTitle": "Cómo funciona ganar",
@@ -1155,27 +1155,27 @@ export const es = {
       {
         "title": "Restaurantes",
         "text": "Platos calientes de las mejores cocinas de Ereván",
-        "img": "/fooody.jpg",
+        "img": "/fooody.webp",
       },
       {
         "title": "Mercado y súper",
         "text": "Productos frescos y básicos cada día",
-        "img": "/grocery.png",
+        "img": "/grocery.webp",
       },
       {
         "title": "Farmacia",
         "text": "Medicamentos de farmacias autorizadas",
-        "img": "/pharma.jpg",
+        "img": "/pharma.webp",
       },
       {
         "title": "Flores y regalos",
         "text": "Ramos y paquetes cuidados a domicilio",
-        "img": "/fleure.jpg",
+        "img": "/fleure.webp",
       },
       {
         "title": "Tiendas locales",
         "text": "Comercios y talleres en toda la ciudad",
-        "img": "/shoopss.jpg",
+        "img": "/shoopss.webp",
       },
     ],
     "popularTitle": "Popular ahora",
@@ -1496,25 +1496,25 @@ export const es = {
         "id": "driver",
         "title": "Conductor",
         "text": "Lleva pasajeros — viajes e interurbano",
-        "img": "/cab.png",
+        "img": "/cab.webp",
       },
       {
         "id": "courier",
         "title": "Mensajero",
         "text": "Entrega paquetes en moto",
-        "img": "/deliervy.png",
+        "img": "/deliervy.webp",
       },
       {
         "id": "merchant",
         "title": "Restaurante / tienda",
         "text": "Vende comida, productos y farmacia",
-        "img": "/images/food.jpg",
+        "img": "/images/food.webp",
       },
       {
         "id": "fleet",
         "title": "Dueño de flota",
         "text": "Furgonetas, sprinters y camiones",
-        "img": "/cargoo.png",
+        "img": "/cargoo.webp",
       },
     ],
     "steps": ["Rol", "Teléfono", "Código", "Datos", "Vehículo / empresa", "Documentos", "Listo"],

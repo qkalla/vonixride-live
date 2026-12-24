@@ -17,7 +17,7 @@ export function Footer({ navigate }: { navigate: (r: Route) => void }) {
       <div className="container footer-grid">
         <div className="footer-brand">
           <a className="brand" href="#/" onClick={(e) => { e.preventDefault(); navigate("/"); window.scrollTo({ top: 0 }); }}>
-            <img className="brand-mark" src="/logo.png" alt="Vonix" width={34} height={34} />
+            <img className="brand-mark" src="/logo.webp" alt="Vonix" width={34} height={34} />
             <span className="brand-name">Vonix<em>ride</em></span>
           </a>
           <p>{f.tagline}</p>

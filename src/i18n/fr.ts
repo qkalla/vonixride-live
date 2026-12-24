@@ -509,7 +509,7 @@ export const fr = {
     "rides": {
       "title": "Vonix Rides — taxis en ville et trajets interurbains",
       "sub": "Réservez une course à Erevan ou entre villes en quelques secondes. Tarifs en AMD affichés à l'avance, suivi du chauffeur en direct et plusieurs classes de véhicules.",
-      "img": "/ride.png",
+      "img": "/ride.webp",
       "imgAlt": "Course Vonix",
       "points": [
         {
@@ -567,7 +567,7 @@ export const fr = {
     "courier": {
       "title": "Vonix Courier — livraison express en scooter",
       "sub": "Documents, clés, cadeaux et petits colis livrés dans Erevan par des coursiers dédiés. Rapide, suivi et abordable.",
-      "img": "/delivery.png",
+      "img": "/delivery.webp",
       "imgAlt": "Coursier scooter Vonix",
       "points": [
         {
@@ -625,7 +625,7 @@ export const fr = {
     "cargo": {
       "title": "Vonix Cargo — fourgons, sprinters et camions",
       "sub": "Livraisons professionnelles, déménagements de bureaux et fret partout en Arménie. Des fourgons urbains aux camions de 3,5 tonnes avec chauffeurs formés.",
-      "img": "/cargo.png",
+      "img": "/cargo.webp",
       "imgAlt": "Fourgon cargo Vonix",
       "points": [
         {
@@ -1099,12 +1099,12 @@ export const fr = {
       "drivers": {
         "title": "Chauffeurs",
         "text": "Conduisez les passagers selon votre emploi du temps. Tarifs fixes, paiements instantanés et répartition correspondant à votre zone.",
-        "img": "/ride.png",
+        "img": "/ride.webp",
       },
       "couriers": {
         "title": "Livreurs à mobylette",
         "text": "Livrez des colis à travers la ville en mobylette. Trajets courts, remises confirmées par photo et gains quotidiens.",
-        "img": "/delivery.png",
+        "img": "/delivery.webp",
       },
       "restaurants": {
         "title": "Restaurants et magasins",
@@ -1114,7 +1114,7 @@ export const fr = {
       "fleet": {
         "title": "Propriétaires de flotte",
         "text": "Listez les camionnettes, Sprinters et camions pour le transport de marchandises. Expéditeurs vérifiés, commissions transparentes.",
-        "img": "/cargo.png",
+        "img": "/cargo.webp",
       },
     },
     "howTitle": "Comment fonctionne le gain",
@@ -1164,27 +1164,27 @@ export const fr = {
       {
         "title": "Restaurants",
         "text": "Plats chauds des meilleures cuisines d'Erevan",
-        "img": "/fooody.jpg",
+        "img": "/fooody.webp",
       },
       {
         "title": "Courses & épicerie",
         "text": "Produits frais et essentiels chaque jour",
-        "img": "/grocery.png",
+        "img": "/grocery.webp",
       },
       {
         "title": "Pharmacie",
         "text": "Médicaments des pharmacies agréées",
-        "img": "/pharma.jpg",
+        "img": "/pharma.webp",
       },
       {
         "title": "Fleurs & cadeaux",
         "text": "Bouquets et colis attentionnés livrés",
-        "img": "/fleure.jpg",
+        "img": "/fleure.webp",
       },
       {
         "title": "Boutiques locales",
         "text": "Commerces et ateliers dans toute la ville",
-        "img": "/shoopss.jpg",
+        "img": "/shoopss.webp",
       },
     ],
     "popularTitle": "Populaire en ce moment",
@@ -1512,25 +1512,25 @@ export const fr = {
         "id": "driver",
         "title": "Chauffeur",
         "text": "Transportez des passagers — courses & interurbain",
-        "img": "/cab.png",
+        "img": "/cab.webp",
       },
       {
         "id": "courier",
         "title": "Coursier",
         "text": "Livrez des colis en scooter",
-        "img": "/deliervy.png",
+        "img": "/deliervy.webp",
       },
       {
         "id": "merchant",
         "title": "Restaurant / boutique",
         "text": "Vendez plats, produits & pharmacie",
-        "img": "/images/food.jpg",
+        "img": "/images/food.webp",
       },
       {
         "id": "fleet",
         "title": "Propriétaire de flotte",
         "text": "Fourgons, sprinters & camions",
-        "img": "/cargoo.png",
+        "img": "/cargoo.webp",
       },
     ],
     "steps": ["Rôle", "Téléphone", "Code", "Infos", "Véhicule / société", "Documents", "Terminé"],

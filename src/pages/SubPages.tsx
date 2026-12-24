@@ -52,17 +52,17 @@ type BusinessRole = "driver" | "restaurant" | "shop" | "cargo" | "fleet";
 
 const BUSINESS_ROLES: BusinessRole[] = ["driver", "restaurant", "shop", "cargo", "fleet"];
 const BUSINESS_ROLE_IMAGES: Record<BusinessRole, string> = {
-  driver: "/cab.png",
-  restaurant: "/deliervy.png",
-  shop: "/shoopss.jpg",
-  cargo: "/cargo.png",
-  fleet: "/business-dashboard.png",
+  driver: "/cab.webp",
+  restaurant: "/deliervy.webp",
+  shop: "/shoopss.webp",
+  cargo: "/cargo.webp",
+  fleet: "/business-dashboard.webp",
 };
 
 function BusinessBrand() {
   return (
     <span className="business-wordmark">
-      <img src="/logo.png" alt="" />
+      <img src="/logo.webp" alt="" />
       <strong>Vonix</strong> <em>Business</em>
     </span>
   );
@@ -106,7 +106,7 @@ export function BusinessOverviewPage({ navigate }: { navigate: (route: Route) =>
       </section>
 
       <section className="business-photo-band" aria-label={story.photoAlt}>
-        <img src="/cab.png" alt={story.photoAlt} />
+        <img src="/cab.webp" alt={story.photoAlt} />
         <div className="business-photo-caption">
           <span>{story.photoEyebrow}</span>
           <strong>{story.photoTitle}</strong>
@@ -136,14 +136,14 @@ export function BusinessOverviewPage({ navigate }: { navigate: (route: Route) =>
             </BusinessRouteLink>
           </article>
           <div className="business-feature-media">
-            <img src="/business-dashboard.png" alt={story.dashboardAlt} />
+            <img src="/business-dashboard.webp" alt={story.dashboardAlt} />
           </div>
         </div>
       </section>
 
       <section className="business-booking-section">
         <div className="business-booking-media">
-          <img src="/deliervy.png" alt={story.bookingPhotoAlt} />
+          <img src="/deliervy.webp" alt={story.bookingPhotoAlt} />
         </div>
         <div className="business-booking-copy">
           <span className="business-eyebrow">{story.bookingEyebrow}</span>
@@ -198,7 +198,7 @@ export function BusinessOverviewPage({ navigate }: { navigate: (route: Route) =>
           </BusinessRouteLink>
         </div>
         <div className="business-reporting-image">
-          <img src="/cargo.png" alt={story.reportingAlt} />
+          <img src="/cargo.webp" alt={story.reportingAlt} />
         </div>
       </section>
     </div>
@@ -368,7 +368,7 @@ export function BusinessAuthPage({ navigate }: { navigate: (route: Route) => voi
           <BusinessBrand />
         </BusinessRouteLink>
         <div className="business-auth-showcase-image">
-          <img src="/business-dashboard.png" alt={copy.preview.dashboardImageAlt} />
+          <img src="/business-dashboard.webp" alt={copy.preview.dashboardImageAlt} />
           <span>{copy.preview.livePreview}</span>
         </div>
         <div className="business-auth-showcase-copy">

@@ -22,11 +22,11 @@ export function HomePage({ navigate }: { navigate: (r: Route) => void }) {
   const scrollCar = (dir: number) => carRef.current?.scrollBy({ left: dir * 380, behavior: "smooth" });
 
   const CARDS: { to: Route; img: string }[] = [
-    { to: "/services/rides", img: "/cab.png" },
-    { to: "/food", img: "/images/food.jpg" },
-    { to: "/services/orders", img: "/grocery.png" },
-    { to: "/services/courier", img: "/deliervy.png" },
-    { to: "/services/cargo", img: "/cargo.png" },
+    { to: "/services/rides", img: "/cab.webp" },
+    { to: "/food", img: "/images/food.webp" },
+    { to: "/services/orders", img: "/grocery.webp" },
+    { to: "/services/courier", img: "/deliervy.webp" },
+    { to: "/services/cargo", img: "/cargo.webp" },
   ];
 
   const goDownload = () => {
@@ -50,7 +50,7 @@ export function HomePage({ navigate }: { navigate: (r: Route) => void }) {
           </div>
         </div>
         <div className="hero-band">
-          <img src="/ride.png" alt="Vonix ride" />
+          <img src="/ride.webp" alt="Vonix ride" />
         </div>
       </section>
 
@@ -101,7 +101,7 @@ export function HomePage({ navigate }: { navigate: (r: Route) => void }) {
           </Reveal>
         </div>
         <div className="brand-phone-wrap">
-          <img className="brand-phone" src="/app-phone.png" alt="Vonix app" />
+          <img className="brand-phone" src="/app-phone.webp" alt="Vonix app" />
         </div>
       </section>
       <section className="section earn-blocks-sec" id="earn">
@@ -116,28 +116,28 @@ export function HomePage({ navigate }: { navigate: (r: Route) => void }) {
                 key: "ride",
                 title: t.svc.ride.title,
                 text: t.svc.ride.text,
-                img: "/cab.png",
+                img: "/cab.webp",
                 to: "/earn/drivers",
               },
               {
                 key: "food",
                 title: t.svc.food.title,
                 text: t.svc.food.text,
-                img: "/images/food.jpg",
+                img: "/images/food.webp",
                 to: "/services/orders",
               },
               {
                 key: "cargo",
                 title: t.svc.cargo.title,
                 text: t.svc.cargo.text,
-                img: "/cargo.png",
+                img: "/cargo.webp",
                 to: "/earn/fleet",
               },
               {
                 key: "merchant",
                 title: `${t.earn.groups.restaurants.title} · ${t.earn.groups.fleet.title}`,
                 text: t.earn.groups.restaurants.text,
-                img: "/shoopss.jpg",
+                img: "/shoopss.webp",
                 to: "/earn/restaurants",
               },
             ].map((card) => (

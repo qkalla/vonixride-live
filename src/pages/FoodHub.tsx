@@ -2,16 +2,16 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { useLang } from "../i18n";
 import { Reveal } from "../components/Reveal";
 import type { Route } from "../router";
-import khorovatsImg from "../assets/inspiration/khorovats.jpg";
-import khachapuriImg from "../assets/inspiration/khachapuri.jpg";
-import marketBoxImg from "../assets/inspiration/market-box.jpg";
-import lahmajunImg from "../assets/inspiration/lahmajun.jpg";
-import dolmaImg from "../assets/inspiration/dolma.jpg";
-import lavashWrapsImg from "../assets/inspiration/lavash-wraps.jpg";
-import basturmaImg from "../assets/inspiration/basturma.jpg";
-import gataImg from "../assets/inspiration/gata.jpg";
-import satsiviImg from "../assets/inspiration/satsivi.jpg";
-import pumpkinSaladImg from "../assets/inspiration/pumpkin-salad.jpg";
+import khorovatsImg from "../assets/inspiration/khorovats.webp";
+import khachapuriImg from "../assets/inspiration/khachapuri.webp";
+import marketBoxImg from "../assets/inspiration/market-box.webp";
+import lahmajunImg from "../assets/inspiration/lahmajun.webp";
+import dolmaImg from "../assets/inspiration/dolma.webp";
+import lavashWrapsImg from "../assets/inspiration/lavash-wraps.webp";
+import basturmaImg from "../assets/inspiration/basturma.webp";
+import gataImg from "../assets/inspiration/gata.webp";
+import satsiviImg from "../assets/inspiration/satsivi.webp";
+import pumpkinSaladImg from "../assets/inspiration/pumpkin-salad.webp";
 
 const INSPIRATION_IMAGES: Record<string, string> = {
   khorovats: khorovatsImg,
@@ -85,7 +85,7 @@ export function FoodHubPage({ navigate }: { navigate: (r: Route) => void }) {
   return (
     <>
       <section className="svc-banner">
-        <img className="svc-banner-bg" src="/images/food.jpg" alt={f.title} />
+        <img className="svc-banner-bg" src="/images/food.webp" alt={f.title} />
         <div className="svc-banner-scrim" />
         <div className="container svc-banner-inner">
           <Reveal>
@@ -101,7 +101,7 @@ export function FoodHubPage({ navigate }: { navigate: (r: Route) => void }) {
         <div className="container">
           <Reveal className="food-intro">
             <div className="food-intro-art">
-              <img src="/food-ramen.png" alt="" />
+              <img src="/images/food.webp" alt="" />
             </div>
             <div>
               <h2 className="display">{f.introTitle}</h2>
@@ -129,49 +129,8 @@ export function FoodHubPage({ navigate }: { navigate: (r: Route) => void }) {
             <h2 className="display">{f.phone.title}</h2>
             <p>{f.phone.sub}</p>
           </div>
-          <div className="phone-showcase reveal">
-            <div className="vonix-phone phone-side phone-left">
-              <div className="phone-speaker" />
-              <div className="phone-status"><strong>9:41</strong><span>● ● ●</span></div>
-              <div className="phone-search">{f.phone.deliverTo}</div>
-              <div className="phone-copy">
-                <span>{f.phone.hungry}</span>
-                <strong>{f.phone.food}</strong>
-              </div>
-              <div className="phone-category-grid">
-                <div><img src="/images/food.jpg" alt="" /><span>{f.phone.catFood}</span></div>
-                <div><img src="/grocery.png" alt="" /><span>{f.phone.catMarkets}</span></div>
-              </div>
-            </div>
-            <div className="vonix-phone phone-main">
-              <div className="phone-speaker" />
-              <div className="phone-status"><strong>9:41</strong><span>● ● ●</span></div>
-              <div className="phone-map">
-                <img src="/cab.png" alt="" />
-              </div>
-              <div className="phone-order-card">
-                <span className="phone-live">{f.phone.live}</span>
-                <strong>{f.phone.dish}</strong>
-                <div className="phone-progress"><i /></div>
-                <div className="phone-total"><span>{f.phone.total}</span><strong>4,800 ֏</strong></div>
-              </div>
-            </div>
-            <div className="vonix-phone phone-side phone-right">
-              <div className="phone-speaker" />
-              <div className="phone-status"><strong>9:41</strong><span>● ● ●</span></div>
-              <div className="phone-copy phone-copy-small">
-                <span>{f.phone.popularNear}</span>
-                <strong>Yerevan</strong>
-              </div>
-              <div className="phone-place">
-                <img src="/categories/food/khachapuri.png" alt="" />
-                <div><strong>Sherep</strong><span>25–35 min · 4.8</span></div>
-              </div>
-              <div className="phone-place">
-                <img src="/categories/food/steaks.png" alt="" />
-                <div><strong>Armenuhi</strong><span>30–40 min · 4.7</span></div>
-              </div>
-            </div>
+          <div className="phone-showcase reveal food-app-shot">
+            <img src="/app-phone.webp" alt={f.phone.title} loading="lazy" />
           </div>
         </div>
       </section>

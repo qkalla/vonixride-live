@@ -395,7 +395,7 @@ export const en = {
     rides: {
       title: "Vonix Rides — city taxis & intercity trips",
       sub: "Book a ride in Yerevan or between cities in seconds. Upfront AMD fares, live driver tracking and multiple vehicle classes for every group size.",
-      img: "/ride.png",
+      img: "/ride.webp",
       imgAlt: "Vonix ride",
       points: [
         { title: "Upfront pricing", text: "See the exact fare before you confirm — distance, time and any surge are calculated before dispatch." },
@@ -423,7 +423,7 @@ export const en = {
     courier: {
       title: "Vonix Courier — moped express delivery",
       sub: "Documents, keys, gifts and small parcels couriered across Yerevan by dedicated moped riders. Fast, tracked and affordable.",
-      img: "/delivery.png",
+      img: "/delivery.webp",
       imgAlt: "Vonix courier moped",
       points: [
         { title: "Under an hour", text: "Most cross-city deliveries complete within 45–60 minutes, traffic depending." },
@@ -451,7 +451,7 @@ export const en = {
     cargo: {
       title: "Vonix Cargo — vans, sprinters & trucks",
       sub: "Business deliveries, office moves and freight across Armenia. From city vans to 3.5-tonne trucks with trained drivers.",
-      img: "/cargo.png",
+      img: "/cargo.webp",
       imgAlt: "Vonix cargo van",
       points: [
         { title: "Full size range", text: "Courier vans, sprinter vans and box trucks up to 3.5 tonnes for any load." },
@@ -707,10 +707,10 @@ export const en = {
     sub: "Join the drivers, couriers, merchants and fleet partners moving Armenia forward — flexible hours, upfront earnings and live dispatch.",
     cta: "Learn more",
     groups: {
-      drivers: { title: "Drivers", text: "Drive passengers on your schedule. Upfront fares, instant payouts and dispatch that matches your zone.", img: "/ride.png" },
-      couriers: { title: "Moped couriers", text: "Deliver parcels across the city by moped. Short routes, photo-confirmed handoffs and daily earnings.", img: "/delivery.png" },
+      drivers: { title: "Drivers", text: "Drive passengers on your schedule. Upfront fares, instant payouts and dispatch that matches your zone.", img: "/ride.webp" },
+      couriers: { title: "Moped couriers", text: "Deliver parcels across the city by moped. Short routes, photo-confirmed handoffs and daily earnings.", img: "/delivery.webp" },
       restaurants: { title: "Restaurants & stores", text: "Put your menu or shelf on Vonix. Real-time orders, prep timers and consolidated payouts.", img: "dashboard" },
-      fleet: { title: "Fleet owners", text: "List vans, sprinters and trucks for cargo work. Verified shippers, transparent commissions.", img: "/cargo.png" },
+      fleet: { title: "Fleet owners", text: "List vans, sprinters and trucks for cargo work. Verified shippers, transparent commissions.", img: "/cargo.webp" },
     },
     howTitle: "How earning works",
     howItems: [
@@ -747,11 +747,11 @@ export const en = {
     search: "Search restaurants, dishes or shops",
     categoriesTitle: "What are you craving?",
     cats: [
-      { title: "Restaurants", text: "Hot meals from Yerevan's best kitchens", img: "/fooody.jpg" },
-      { title: "Markets & grocery", text: "Fresh produce and essentials daily", img: "/grocery.png" },
-      { title: "Pharmacy", text: "Medicines from licensed pharmacies", img: "/pharma.jpg" },
-      { title: "Flowers & gifts", text: "Bouquets and care packages delivered", img: "/fleure.jpg" },
-      { title: "Local stores", text: "Shops and boutiques across the city", img: "/shoopss.jpg" },
+      { title: "Restaurants", text: "Hot meals from Yerevan's best kitchens", img: "/fooody.webp" },
+      { title: "Markets & grocery", text: "Fresh produce and essentials daily", img: "/grocery.webp" },
+      { title: "Pharmacy", text: "Medicines from licensed pharmacies", img: "/pharma.webp" },
+      { title: "Flowers & gifts", text: "Bouquets and care packages delivered", img: "/fleure.webp" },
+      { title: "Local stores", text: "Shops and boutiques across the city", img: "/shoopss.webp" },
     ],
     popularTitle: "Popular right now",
     popular: ["Khorovats", "Khash", "Khachapuri", "Dolma", "Lavash wraps", "gata & coffee", "Basturma", "Punjabi curry", "Lahmajun", "Churchkhela"],
@@ -832,10 +832,10 @@ export const en = {
     sub: "Become a Vonix driver, courier, merchant or fleet partner — verification usually completes within one business day.",
     roleTitle: "What will you do with Vonix?",
     roles: [
-      { id: "driver", title: "Driver", text: "Carry passengers — rides & intercity", img: "/cab.png" },
-      { id: "courier", title: "Courier", text: "Deliver parcels by moped", img: "/deliervy.png" },
-      { id: "merchant", title: "Restaurant / store", text: "Sell food, goods & pharmacy", img: "/images/food.jpg" },
-      { id: "fleet", title: "Fleet owner", text: "Vans, sprinters & trucks", img: "/cargoo.png" },
+      { id: "driver", title: "Driver", text: "Carry passengers — rides & intercity", img: "/cab.webp" },
+      { id: "courier", title: "Courier", text: "Deliver parcels by moped", img: "/deliervy.webp" },
+      { id: "merchant", title: "Restaurant / store", text: "Sell food, goods & pharmacy", img: "/images/food.webp" },
+      { id: "fleet", title: "Fleet owner", text: "Vans, sprinters & trucks", img: "/cargoo.webp" },
     ],
     steps: ["Role", "Phone", "Code", "Details", "Vehicle / company", "Documents", "Done"],
     phoneTitle: "Your phone number",
