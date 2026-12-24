@@ -35,6 +35,7 @@ export function Header({ route, navigate }: { route: Route; navigate: (r: Route)
   const { t } = useLang();
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [servicesOpen, setServicesOpen] = useState(false);
   const [activeSection, setActiveSection] = useState<MenuSection>("services");
 
   useEffect(() => {
@@ -46,7 +47,22 @@ export function Header({ route, navigate }: { route: Route; navigate: (r: Route)
 
   useEffect(() => {
     setMenuOpen(false);
+    setServicesOpen(false);
   }, [route]);
+
+  useEffect(() => {
+    if (!servicesOpen) return;
+    const onDown = (e: MouseEvent) => {
+      if (!(e.target as HTMLElement).closest(".nav-drop")) setServicesOpen(false);
+    };
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") setServicesOpen(false); };
+    document.addEventListener("mousedown", onDown);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("mousedown", onDown);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [servicesOpen]);
 
   useEffect(() => {
     if (!menuOpen) return;
@@ -133,9 +149,30 @@ export function Header({ route, navigate }: { route: Route; navigate: (r: Route)
       <div className="container nav-inner">
         <Brand />
         <nav className="nav-links" aria-label={t.navigationMenu.tabs.services}>
-          <button className="nav-drop-btn" onClick={() => { setMenuOpen(true); setActiveSection("services"); }}>
-            {t.nav.services}
-          </button>
+          <div className={`nav-drop${servicesOpen ? " open" : ""}`}>
+            <button
+              className="nav-drop-btn"
+              aria-expanded={servicesOpen}
+              aria-haspopup="true"
+              onClick={() => setServicesOpen((v) => !v)}
+            >
+              {t.nav.services}
+            </button>
+            <div className="nav-drop-menu">
+              <div className="menu-card">
+                {links.services.map((item) => (
+                  <a
+                    key={`${item.label}-${item.to}`}
+                    href={`#${item.to}`}
+                    className={route === item.to ? "active" : undefined}
+                    onClick={(e) => { e.preventDefault(); setServicesOpen(false); go(item.to); }}
+                  >
+                    <span className="menu-item-title">{item.label}</span>
+                  </a>
+                ))}
+              </div>
+            </div>
+          </div>
         </nav>
         <div className="nav-actions">
           <a className="nav-cta" href="#/download" onClick={(e) => { e.preventDefault(); go("/download"); }}>{t.nav.getApp}</a>
