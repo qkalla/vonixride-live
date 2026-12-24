@@ -17,6 +17,7 @@ export const fr = {
     "accent": "tous",
     "line2": "les trajets en Arménie",
     "sub": "Courses, repas, courses, pharmacie, fret et livraison express en scooter — dispatch en direct avec tarifs en drams affichés à l'avance et suivi en temps réel.",
+    "entityNote": "Vonix est une plateforme arménienne de courses, de livraison et de logistique à Erevan - une application pour les courses, la nourriture, les marchés, la pharmacie, les coursiers et les marchandises en cyclomoteur, avec une tarification AMD initiale et un suivi en direct.",
     "primary": "Télécharger Vonix",
     "secondary": "Découvrir les services",
     "driver": "Chauffeur à 3 min",
@@ -457,6 +458,7 @@ export const fr = {
     },
     "about": {
       "title": "À propos de Vonix",
+      "entityNote": "Vonix (vonixride.live) est une entreprise arménienne de mobilité et de logistique basée à Erevan, en Arménie, sans rapport avec les marques d'esthétique automobile ou d'entretien automobile telles que Vonixx.",
       "body": [
         "Vonix est la super-app de mobilité arménienne — conçue pour réunir courses, livraison de repas, courses, pharmacie, retail, fret et express en scooter sous un seul compte.",
         "Nous obsédons sur les détails qui comptent : tarifs en drams affichés à l'avance, suivi du chauffeur en direct, recherche d'adresses au niveau de la rue et un système de dispatch qui fait bouger Erevan.",

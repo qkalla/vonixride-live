@@ -42,6 +42,7 @@ export function HomePage({ navigate }: { navigate: (r: Route) => void }) {
             <h1 className="display">
               {h.line1} <span className="accent">{h.accent}</span> {h.line2}
             </h1>
+            <p className="hero-entity">{h.entityNote}</p>
             <div className="hero-actions">
               <button className="btn btn-primary" onClick={goDownload}>{h.primary}</button>
               <a className="btn btn-ghost" href="#/services" onClick={(e) => { e.preventDefault(); navigate("/services"); }}>{h.secondary}</a>

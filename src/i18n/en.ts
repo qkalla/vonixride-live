@@ -17,6 +17,7 @@ export const en = {
     accent: "every",
     line2: "ride in Armenia",
     sub: "Rides, restaurant meals, groceries, pharmacy, express moped parcels and freight — booked in seconds with upfront AMD prices and live tracking.",
+    entityNote: "Vonix is an Armenian rides, delivery and logistics platform in Yerevan — one app for rides, food, markets, pharmacy, moped courier and cargo, with upfront AMD pricing and live tracking.",
     primary: "Get the Vonix app",
     secondary: "Service app",
     driver: "Driver 3 min away",
@@ -343,6 +344,7 @@ export const en = {
     },
     about: {
       title: "About Vonix",
+      entityNote: "Vonix (vonixride.live) is an Armenian mobility and logistics company based in Yerevan, Armenia — unrelated to automotive detailing or car-care brands such as Vonixx.",
       body: [
         "Vonix is Armenia's mobility super-app — built to unify rides, food delivery, grocery, pharmacy, retail, cargo and express moped services under one account.",
         "We obsess over the details that matter: upfront AMD pricing, live driver tracking, street-level address search, and a dispatch system that keeps Yerevan moving.",

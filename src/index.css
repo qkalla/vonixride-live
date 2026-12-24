@@ -5723,3 +5723,6 @@ section[id],
     transition: none;
   }
 }
+
+/* ===== SEO entity note under hero h1 ===== */
+.hero-entity { max-width: 680px; margin: 18px auto 0; color: var(--muted); font-size: 16px; line-height: 1.6; text-align: center; }

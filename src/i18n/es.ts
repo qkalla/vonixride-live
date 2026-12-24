@@ -17,6 +17,7 @@ export const es = {
     "accent": "todos",
     "line2": "los viajes en Armenia",
     "sub": "Viajes, comidas, mercados, farmacia, carga y mensajería exprés en moto — despacho en vivo con precios en drams por adelantado y seguimiento en tiempo real.",
+    "entityNote": "Vonix es una plataforma armenia de transporte, entrega y logística en Ereván: una aplicación para viajes, alimentos, mercados, farmacia, mensajería en ciclomotor y carga, con precios AMD iniciales y seguimiento en vivo.",
     "primary": "Descargar Vonix",
     "secondary": "Explorar servicios",
     "driver": "Conductor a 3 min",
@@ -453,6 +454,7 @@ export const es = {
     },
     "about": {
       "title": "Acerca de Vonix",
+      "entityNote": "Vonix (vonixride.live) es una empresa armenia de movilidad y logística con sede en Ereván, Armenia, que no tiene relación con el detalle de automóviles ni con marcas de cuidado de automóviles como Vonixx.",
       "body": [
         "Vonix es la superapp de movilidad de Armenia — creada para unificar viajes, entrega de comida, mercados, farmacia, retail, carga y exprés en moto bajo una sola cuenta.",
         "Nos obsesionan los detalles que importan: precios en drams por adelantado, seguimiento del conductor en vivo, búsqueda de direcciones a nivel de calle y un sistema de despacho que mantiene Ereván en movimiento.",

@@ -495,7 +495,7 @@ export function AboutPage() {
   const a = t.pages.about;
   return (
     <>
-      <PageHero title={a.title} sub="" />
+      <PageHero title={a.title} sub={a.entityNote} />
       <section className="section prose" style={{ paddingTop: "2rem" }}>
         <div className="container narrow">
           {a.body.map((p) => <p key={p.slice(0, 24)}>{p}</p>)}
