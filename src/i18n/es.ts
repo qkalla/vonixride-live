@@ -254,6 +254,36 @@ export const es = {
     "authBody": "Inicia sesión o crea un perfil de Vonix Business.",
   },
   "businessExperience": {
+    "productsEyebrow": "UNA PLATAFORMA",
+    "productsTitle": "Viajes, entregas y carga: una cuenta comercial.",
+    "benefitsEyebrow": "CONSTRUIDO PARA EQUIPOS",
+    "benefitsTitle": "Dale a tu equipo una forma más sencilla de moverse.",
+    "benefits": [
+      {
+            "title": "Transporte confiable",
+            "body": "Conductores y mensajeros verificados en todo Ereván, de día o de noche, con precios por adelantado."
+      },
+      {
+            "title": "Una gama de vehículos",
+            "body": "Sedanes para personas, ciclomotores para documentos, furgonetas y camiones para mercancías, todo en una sola cuenta."
+      },
+      {
+            "title": "Seguridad ante todo",
+            "body": "Socios verificados, viajes asegurados y seguimiento en vivo de cada viaje, entrega y pedido de carga."
+      },
+      {
+            "title": "Cero papeleo",
+            "body": "Un método de pago de la empresa cubre todos los pedidos: sin tarjetas personales ni reclamaciones de gastos."
+      },
+      {
+            "title": "Programe con anticipación",
+            "body": "Reserve viajes en equipo y entregas recurrentes con anticipación desde el panel de su empresa."
+      },
+      {
+            "title": "Informes claros",
+            "body": "Sigue cada pedido en tiempo real y exporta informes de actividad para tu equipo."
+      }
+],
     "heroEyebrow": "IMPULSA TU NEGOCIO",
     "heroTitle": "Tu negocio avanza mejor con Vonix",
     "heroBody": "Una forma clara de coordinar viajes, entregas y operaciones diarias en Ereván.",

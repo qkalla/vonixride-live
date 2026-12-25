@@ -258,6 +258,36 @@ export const fr = {
     "authBody": "Connectez-vous ou créez un profil Vonix Business.",
   },
   "businessExperience": {
+    "productsEyebrow": "UNE PLATEFORME",
+    "productsTitle": "Trajets, livraisons et fret – un seul compte professionnel.",
+    "benefitsEyebrow": "CONÇU POUR LES ÉQUIPES",
+    "benefitsTitle": "Offrez à votre équipe un moyen plus simple de se déplacer.",
+    "benefits": [
+      {
+            "title": "Transport fiable",
+            "body": "Chauffeurs et coursiers vérifiés à travers Erevan, de jour comme de nuit, avec une tarification initiale."
+      },
+      {
+            "title": "Une gamme de véhicules",
+            "body": "Berlines pour les personnes, cyclomoteurs pour les documents, fourgonnettes et camions pour le fret, le tout dans un seul compte."
+      },
+      {
+            "title": "La sécurité avant tout",
+            "body": "Partenaires vérifiés, voyages assurés et suivi en direct de chaque trajet, livraison et commande de fret."
+      },
+      {
+            "title": "Zéro paperasse",
+            "body": "Un seul mode de paiement d'entreprise couvre chaque commande : pas de carte personnelle, pas de notes de frais."
+      },
+      {
+            "title": "Planifiez à l'avance",
+            "body": "Réservez à l'avance des courses d'équipe et des livraisons récurrentes depuis le tableau de bord de votre entreprise."
+      },
+      {
+            "title": "Rapports clairs",
+            "body": "Suivez chaque commande en temps réel et exportez les rapports d'activité de votre équipe."
+      }
+],
     "heroEyebrow": "FAITES AVANCER VOTRE ACTIVITÉ",
     "heroTitle": "Avec Vonix, votre activité avance mieux",
     "heroBody": "Une façon simple de coordonner trajets, livraisons et opérations quotidiennes à Erevan.",

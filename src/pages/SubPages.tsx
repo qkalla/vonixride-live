@@ -1,11 +1,34 @@
 import { useEffect, useState, type FormEvent, type ReactNode } from "react";
 import { useLang } from "../i18n";
 import { Reveal } from "../components/Reveal";
+import { ActionIcon } from "../components/Header";
 import { safeMailto } from "../lib/security";
 import type { Route } from "../router";
 
 const KEYS = ["ride", "food", "grocery", "pharmacy", "cargo", "moped"] as const;
 const DETAIL: Record<string, string> = { ride: "/services/rides", cargo: "/services/cargo", moped: "/services/courier", food: "/services/orders", grocery: "/services/orders", pharmacy: "/services/orders" };
+
+const PRODUCT_ICONS = ["driver", "food", "bag", "courier", "fleet"] as const;
+const PRODUCT_ROUTES: Route[] = ["/services/rides", "/services/orders", "/services/orders", "/services/courier", "/services/cargo"];
+const BENEFIT_ICONS = ["car", "layers", "shield", "card", "calendar", "chart"] as const;
+
+type BizIconKind = (typeof BENEFIT_ICONS)[number];
+
+function BizIcon({ kind }: { kind: BizIconKind }) {
+  const paths: Record<BizIconKind, ReactNode> = {
+    car: <><path d="M5 11.5 6.4 7.6A2 2 0 0 1 8.3 6.2h7.4a2 2 0 0 1 1.9 1.4l1.4 3.9" /><path d="M4 11.5h16v4.2h-2.4v-1.4H6.4v1.4H4v-4.2Z" /><circle cx="8" cy="16.7" r="1.4" /><circle cx="16" cy="16.7" r="1.4" /></>,
+    layers: <><path d="m12 4 8 4.2-8 4.3-8-4.3L12 4Z" /><path d="m4.5 12.5 7.5 3.9 7.5-3.9" /><path d="m4.5 16 7.5 3.9L19.5 16" /></>,
+    shield: <><path d="M12 3.8 5 6.2v5.3c0 4.1 2.9 7.2 7 8.5 4.1-1.3 7-4.4 7-8.5V6.2l-7-2.4Z" /><path d="m9 11.4 2.1 2.1 4-4.2" /></>,
+    card: <><rect x="3.5" y="5.5" width="17" height="13" rx="2" /><path d="M3.5 10h17M7 14.8h4" /></>,
+    calendar: <><rect x="4" y="5.5" width="16" height="15" rx="2" /><path d="M4 10.2h16M8.6 3.5v4M15.4 3.5v4" /><path d="m9.2 14.5 2 2 3.8-4" /></>,
+    chart: <><path d="M4.5 20h15" /><path d="M7.5 16.5v-5M12 16.5V7.5M16.5 16.5v-8" /></>,
+  };
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      {paths[kind]}
+    </svg>
+  );
+}
 
 function PageHero({ title, sub }: { title: string; sub: string }) {
   return (
@@ -113,6 +136,26 @@ export function BusinessOverviewPage({ navigate }: { navigate: (route: Route) =>
         </div>
       </section>
 
+      <section className="biz-products-section">
+        <div className="business-section-intro">
+          <span className="business-eyebrow">{story.productsEyebrow}</span>
+          <h2>{story.productsTitle}</h2>
+        </div>
+        <div className="biz-product-grid">
+          {t.svcShowcase.map((item, index) => {
+            const to = PRODUCT_ROUTES[index] ?? "/services";
+            return (
+              <a className="biz-product-card" key={item.title} href={`#${to}`} onClick={(event) => { event.preventDefault(); navigate(to); window.scrollTo({ top: 0 }); }}>
+                <span className="biz-ic"><ActionIcon kind={PRODUCT_ICONS[index] ?? "business"} /></span>
+                <strong>{item.title}</strong>
+                <small>{item.sub}</small>
+                <span className="biz-product-arrow" aria-hidden="true">→</span>
+              </a>
+            );
+          })}
+        </div>
+      </section>
+
       <section className="business-feature-section">
         <div className="business-section-intro">
           <span className="business-eyebrow">{story.featuresEyebrow}</span>
@@ -153,6 +196,22 @@ export function BusinessOverviewPage({ navigate }: { navigate: (route: Route) =>
           <BusinessRouteLink to="/business/get-started" navigate={navigate} className="business-submit">
             {flow.overviewCta}<span aria-hidden="true">→</span>
           </BusinessRouteLink>
+        </div>
+      </section>
+
+      <section className="biz-benefits-section">
+        <div className="business-section-intro">
+          <span className="business-eyebrow">{story.benefitsEyebrow}</span>
+          <h2>{story.benefitsTitle}</h2>
+        </div>
+        <div className="biz-benefit-grid">
+          {story.benefits.map((benefit, index) => (
+            <article className="biz-benefit-card" key={benefit.title}>
+              <span className="biz-ic"><BizIcon kind={BENEFIT_ICONS[index] ?? "car"} /></span>
+              <h3>{benefit.title}</h3>
+              <p>{benefit.body}</p>
+            </article>
+          ))}
         </div>
       </section>
 

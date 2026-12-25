@@ -15,7 +15,7 @@ export function Brand({ onClick }: { onClick?: () => void } = {}) {
 
 type MenuSection = "services" | "earn" | "company" | "safety" | "support" | "cities";
 type MenuLink = { label: string; to: Route };
-type ActionKind = "driver" | "courier" | "merchant" | "fleet" | "business";
+type ActionKind = "driver" | "courier" | "merchant" | "fleet" | "business" | "food" | "bag";
 
 export function ActionIcon({ kind }: { kind: ActionKind }) {
   const paths: Record<ActionKind, ReactNode> = {
@@ -24,6 +24,8 @@ export function ActionIcon({ kind }: { kind: ActionKind }) {
     merchant: <><path d="M4.5 9.5 6 5h12l1.5 4.5" /><path d="M4.5 9.5h15V19h-15z" /><path d="M4.5 9.5a2.25 2.25 0 0 0 4.5 0 2.25 2.25 0 0 0 4.5 0 2.25 2.25 0 0 0 4.5 0 2.25 2.25 0 0 0 1.5.9V19" /><path d="M9.5 19v-4.5h5V19" /></>,
     fleet: <><path d="M3 7.5A1.5 1.5 0 0 1 4.5 6h11A1.5 1.5 0 0 1 17 7.5V10h3.5a1 1 0 0 1 .8 1.6l-1.6 2.4h-.2a2.4 2.4 0 1 1-4.4 1.5H9.9a2.4 2.4 0 1 1-4.4-1.5H4.3L2.7 11.6A1 1 0 0 1 3.5 10H3v-2.5Z" /><circle cx="6.7" cy="15.2" r="1.3" /><circle cx="15.3" cy="15.2" r="1.3" /></>,
     business: <><path d="M3 20h18M5 20V8l7-4 7 4v12M9 20v-5h6v5M9 9h.01M15 9h.01M9 12h.01M15 12h.01" /></>,
+    food: <><path d="M4 12h16a8 8 0 0 1-16 0Z" /><path d="M9 7.5c0-1.4 1.1-2.4 3-2.4s3 1 3 2.4" /><path d="M2.5 12h2M19.5 12h2" /></>,
+    bag: <><path d="M5.5 8.5h13l-1.1 11.5H6.6L5.5 8.5Z" /><path d="M9 8.5V7a3 3 0 0 1 6 0v1.5" /></>,
   };
   return (
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
