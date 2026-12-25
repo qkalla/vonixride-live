@@ -1144,6 +1144,12 @@ export const fr = {
       "restaurants": "Restaurants, magasins, pharmacies et marchés sur une seule plateforme de distribution.",
       "fleet": "Fourgonnettes, sprinters et camions pour le fret commercial et les déménagements.",
     },
+    "bandTitle": "Un tableau de bord. Chaque commande.",
+    "bandSub": "Expédition, revenus et règlements pour les chauffeurs, les coursiers, les restaurants et la flotte — en direct dans toute l'Arménie.",
+    "bandCta": "Commencer",
+    "finalTitle": "Prêt à gagner avec Vonix ?",
+    "finalSub": "Chauffeur, coursier, commerçant ou propriétaire de flotte : la vérification est généralement effectuée en un jour ouvrable.",
+    "finalCta": "Devenez partenaire",
   },
   "citiesGroups": {
     "capital": "Erevan et ses environs",

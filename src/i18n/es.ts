@@ -1135,6 +1135,12 @@ export const es = {
       "restaurants": "Restaurantes, tiendas, farmacias y mercados en una sola plataforma de envíos.",
       "fleet": "Furgonetas, sprinters y camiones para carga comercial y mudanzas.",
     },
+    "bandTitle": "Un tablero. Cada orden.",
+    "bandSub": "Los envíos, los ingresos y las liquidaciones para conductores, mensajeros, restaurantes y flotas se realizan en toda Armenia.",
+    "bandCta": "empezar",
+    "finalTitle": "¿Listo para ganar con Vonix?",
+    "finalSub": "Conductor, mensajero, comerciante o propietario de una flota: la verificación generalmente se completa dentro de un día hábil.",
+    "finalCta": "Conviértete en socio",
   },
   "citiesGroups": {
     "capital": "Ereván y alrededores",

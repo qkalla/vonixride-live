@@ -17,12 +17,12 @@ type MenuSection = "services" | "earn" | "company" | "safety" | "support" | "cit
 type MenuLink = { label: string; to: Route };
 type ActionKind = "driver" | "courier" | "merchant" | "fleet" | "business";
 
-function ActionIcon({ kind }: { kind: ActionKind }) {
+export function ActionIcon({ kind }: { kind: ActionKind }) {
   const paths: Record<ActionKind, ReactNode> = {
-    driver: <><circle cx="12" cy="7" r="3" /><path d="M5 20v-1a7 7 0 0 1 14 0v1M4 13h16l1.5 4H2.5L4 13Z" /></>,
-    courier: <><circle cx="6" cy="17" r="2.5" /><circle cx="18" cy="17" r="2.5" /><path d="M8.5 17h4l3-7h4l2 7M12.5 17l-3-7H6" /></>,
-    merchant: <><path d="M4 10h16v10H4zM3 10l2-6h14l2 6M8 20v-6h5v6M4 10a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0" /></>,
-    fleet: <><rect x="3" y="5" width="18" height="14" rx="2" /><path d="M7 9h10M7 13h5M7 17h3M16 13h2v4h-2z" /></>,
+    driver: <><path d="M5 11.5 6.5 8A2 2 0 0 1 8.4 6.5h7.2a2 2 0 0 1 1.9 1.5L19 11.5" /><path d="M3.5 11.5h17v4h-2.6v-1.4H6.1v1.4H3.5v-4Z" /><circle cx="7.4" cy="17.4" r="1.7" /><circle cx="16.6" cy="17.4" r="1.7" /></>,
+    courier: <><circle cx="5.5" cy="16.8" r="3.3" /><circle cx="18.5" cy="16.8" r="3.3" /><path d="M5.5 16.8h5l2.8-6.5h4.4l2.3 6.5" /><path d="M13.3 10.3 11 4.8h2.7l1.7 3.7" /><path d="M17.3 10.3h1.9l1.3 2.4" /></>,
+    merchant: <><path d="M4.5 9.5 6 5h12l1.5 4.5" /><path d="M4.5 9.5h15V19h-15z" /><path d="M4.5 9.5a2.25 2.25 0 0 0 4.5 0 2.25 2.25 0 0 0 4.5 0 2.25 2.25 0 0 0 4.5 0 2.25 2.25 0 0 0 1.5.9V19" /><path d="M9.5 19v-4.5h5V19" /></>,
+    fleet: <><path d="M3 7.5A1.5 1.5 0 0 1 4.5 6h11A1.5 1.5 0 0 1 17 7.5V10h3.5a1 1 0 0 1 .8 1.6l-1.6 2.4h-.2a2.4 2.4 0 1 1-4.4 1.5H9.9a2.4 2.4 0 1 1-4.4-1.5H4.3L2.7 11.6A1 1 0 0 1 3.5 10H3v-2.5Z" /><circle cx="6.7" cy="15.2" r="1.3" /><circle cx="15.3" cy="15.2" r="1.3" /></>,
     business: <><path d="M3 20h18M5 20V8l7-4 7 4v12M9 20v-5h6v5M9 9h.01M15 9h.01M9 12h.01M15 12h.01" /></>,
   };
   return (

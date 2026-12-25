@@ -1,22 +1,17 @@
 import { useLang } from "../i18n";
 import { Reveal } from "../components/Reveal";
+import { ActionIcon } from "../components/Header";
 import type { Route } from "../router";
 
 type EarnKey = "drivers" | "couriers" | "restaurants" | "fleet";
 const SUB: Record<EarnKey, Route> = { drivers: "/earn/drivers", couriers: "/earn/couriers", restaurants: "/earn/restaurants", fleet: "/earn/fleet" };
+const ROLE_ICON: Record<EarnKey, "driver" | "courier" | "merchant" | "fleet"> = { drivers: "driver", couriers: "courier", restaurants: "merchant", fleet: "fleet" };
 
 const EARN_BANNERS: Record<EarnKey, { img: string; light?: boolean }> = {
   drivers: { img: "/ride.webp" },
   couriers: { img: "/delivery.webp", light: true },
   restaurants: { img: "/images/food.webp" },
   fleet: { img: "/cargo.webp", light: true },
-};
-
-const EARN_VISUALS: Record<EarnKey, { img: string; tint: string; fit: "art" | "photo" }> = {
-  drivers: { img: "/ride.webp", tint: "tint-ride", fit: "photo" },
-  couriers: { img: "/delivery.webp", tint: "tint-neutral", fit: "art" },
-  restaurants: { img: "/images/market.webp", tint: "tint-market", fit: "photo" },
-  fleet: { img: "/cargo.webp", tint: "tint-neutral", fit: "art" },
 };
 
 export function EarnPage({ sub, navigate }: { sub?: EarnKey; navigate: (r: Route) => void }) {
@@ -112,37 +107,60 @@ export function EarnPage({ sub, navigate }: { sub?: EarnKey; navigate: (r: Route
     );
   }
 
+  const go = (r: Route) => { navigate(r); window.scrollTo({ top: 0 }); };
+  const roles = Object.keys(e.groups) as EarnKey[];
+
   return (
     <>
-      <section className="page-hero">
+      <section className="page-hero earn-hero">
         <div className="container">
           <Reveal>
+            <span className="earn-eyebrow">Vonix Business</span>
             <h1 className="display">{e.title}</h1>
             <p className="page-sub">{e.sub}</p>
+            <div className="hero-actions">
+              <a className="btn btn-primary" href="#/business/get-started" onClick={(ev) => { ev.preventDefault(); go("/business/get-started"); }}>{t.pageBits.ctaEarn}</a>
+              <a className="btn btn-ghost" href="#/guide" onClick={(ev) => { ev.preventDefault(); go("/guide"); }}>{t.guidePage.title}</a>
+            </div>
           </Reveal>
         </div>
       </section>
-      <section className="section" style={{ paddingTop: "2rem" }}>
-        <div className="container earn-grid">
-          {(Object.keys(e.groups) as EarnKey[]).map((k) => {
-            const g = e.groups[k];
-            const v = EARN_VISUALS[k];
-            return (
-              <Reveal className="earn-card" key={k}>
-                <a className={`earn-card-visual ${v.tint}`} href={`#${SUB[k]}`} onClick={(ev) => { ev.preventDefault(); navigate(SUB[k]); window.scrollTo({ top: 0 }); }} aria-label={g.title}>
-                  <img className={v.fit} src={v.img} alt={g.title} loading="lazy" />
-                </a>
-                <div className="earn-card-body">
-                  <h3>{g.title}</h3>
-                  <p>{g.text}</p>
-                  <a className="earn-card-cta" href={`#${SUB[k]}`} onClick={(ev) => { ev.preventDefault(); navigate(SUB[k]); window.scrollTo({ top: 0 }); }}>{e.cta} →</a>
-                </div>
-              </Reveal>
-            );
-          })}
+
+      <section className="section earn-roles-sec">
+        <div className="container">
+          <div className="earn-roles">
+            {roles.map((k) => {
+              const g = e.groups[k];
+              return (
+                <Reveal className="earn-role" key={k}>
+                  <a className="earn-role-link" href={`#${SUB[k]}`} onClick={(ev) => { ev.preventDefault(); go(SUB[k]); }}>
+                    <span className="earn-role-ic"><ActionIcon kind={ROLE_ICON[k]} /></span>
+                    <span className="earn-role-copy">
+                      <strong>{g.title}</strong>
+                      <small>{g.text}</small>
+                    </span>
+                    <span className="earn-role-arrow" aria-hidden="true">→</span>
+                  </a>
+                </Reveal>
+              );
+            })}
+          </div>
         </div>
       </section>
-      <section className="section section-alt" style={{ paddingTop: "70px", paddingBottom: "90px" }}>
+
+      <section className="earn-band">
+        <img src="/business-dashboard.webp" alt={e.bandTitle} loading="lazy" />
+        <div className="earn-band-scrim" />
+        <div className="container earn-band-inner">
+          <Reveal>
+            <h2 className="display">{e.bandTitle}</h2>
+            <p>{e.bandSub}</p>
+            <a className="btn btn-light" href="#/business/get-started" onClick={(ev) => { ev.preventDefault(); go("/business/get-started"); }}>{e.bandCta} →</a>
+          </Reveal>
+        </div>
+      </section>
+
+      <section className="section">
         <div className="container">
           <div className="section-head reveal"><h2 className="display">{e.howTitle}</h2></div>
           <div className="steps">
@@ -154,6 +172,19 @@ export function EarnPage({ sub, navigate }: { sub?: EarnKey; navigate: (r: Route
               </div>
             ))}
           </div>
+        </div>
+      </section>
+
+      <section className="earn-final">
+        <div className="container earn-final-inner">
+          <Reveal>
+            <h2 className="display">{e.finalTitle}</h2>
+            <p>{e.finalSub}</p>
+            <div className="hero-actions">
+              <a className="btn btn-light" href="#/business/get-started" onClick={(ev) => { ev.preventDefault(); go("/business/get-started"); }}>{e.finalCta} →</a>
+              <a className="btn btn-ghost earn-final-ghost" href="#/join" onClick={(ev) => { ev.preventDefault(); go("/join"); }}>{t.join.title}</a>
+            </div>
+          </Reveal>
         </div>
       </section>
     </>

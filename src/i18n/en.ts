@@ -730,6 +730,12 @@ export const en = {
       restaurants: "Restaurants, shops, pharmacies and markets on one dispatch platform.",
       fleet: "Vans, sprinters and trucks for business freight and moves.",
     },
+    bandTitle: "One dashboard. Every order.",
+    bandSub: "Dispatch, earnings and settlements for drivers, couriers, restaurants and fleet — live across Armenia.",
+    bandCta: "Get started",
+    finalTitle: "Ready to earn with Vonix?",
+    finalSub: "Driver, courier, merchant or fleet owner — verification usually completes within one business day.",
+    finalCta: "Become a partner",
   },
   citiesGroups: {
     capital: "Yerevan & surrounds",
