@@ -1,6 +1,5 @@
 import { useLang } from "../i18n";
 import { Reveal } from "../components/Reveal";
-import { BusinessPreview } from "../components/previews";
 import { CheckIcon, AppleIcon, PlayIcon } from "../components/icons";
 import type { Route } from "../router";
 
@@ -94,7 +93,9 @@ export function HomePage({ navigate }: { navigate: (r: Route) => void }) {
               <a className="btn btn-ghost" href="#/business" onClick={(e) => { e.preventDefault(); navigate("/business"); }}>{t.nav.business}</a>
             </div>
           </div>
-          <div className="biz-wrap reveal"><BusinessPreview /></div>
+          <div className="biz-photo reveal">
+            <img src="/bussiens.webp" alt="A Vonix business partner coordinating deliveries" width={1200} height={900} loading="lazy" decoding="async" />
+          </div>
         </div>
       </section>
 
@@ -104,12 +105,16 @@ export function HomePage({ navigate }: { navigate: (r: Route) => void }) {
 
       <section className="section section-alt" id="cities" style={{ paddingTop: 0 }}>
         <div className="container">
-          <SectionHead title={t.cities.title} sub={t.cities.sub} />
-          <div className="cities">
-            {t.cities.list.map((city) => (
-              <span className="city-chip reveal" key={city}><span className="pulse" />{city}</span>
+          <SectionHead title={t.citiesBand.title} sub={t.citiesBand.sub} />
+          <div className="city-cards">
+            {t.citiesBand.items.map((c) => (
+              <Reveal className={`city-card city-card--${c.slug}`} key={c.slug}>
+                <div className="city-card-media" aria-hidden="true"><span>{c.city}</span></div>
+                <div className="city-card-label"><strong>{c.city}</strong><small>{c.tag}</small></div>
+              </Reveal>
             ))}
           </div>
+          <p className="cities-closing">{t.citiesBand.closing}</p>
         </div>
       </section>
 

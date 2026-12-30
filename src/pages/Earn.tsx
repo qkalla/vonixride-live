@@ -148,7 +148,7 @@ export function EarnPage({ sub, navigate }: { sub?: EarnKey; navigate: (r: Route
       </section>
 
       <section className="earn-band">
-        <img src="/business-dashboard.webp" alt={e.bandTitle} loading="lazy" />
+        <img src="/delivery.webp" alt={e.bandTitle} loading="lazy" decoding="async" />
         <div className="earn-band-scrim" />
         <div className="container earn-band-inner">
           <Reveal>

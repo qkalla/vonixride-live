@@ -1,4 +1,90 @@
 export const fr = {
+  "businessForm": {
+    "phonePlaceholder": "+374 XX XXX XXX",
+    "fields": {
+      "fullName": "Nom complet",
+      "phone": "Numéro de téléphone",
+      "email": "E-mail",
+      "city": "Ville",
+      "vehicle": "Année, marque et modèle du véhicule",
+      "licenseStatus": "Statut du permis de conduire",
+      "availability": "Disponibilité hebdomadaire",
+      "businessName": "Nom du restaurant",
+      "branches": "Nombre d’établissements",
+      "cuisine": "Type de cuisine",
+      "avgOrders": "Commandes quotidiennes moyennes",
+      "storeName": "Nom du magasin",
+      "category": "Catégorie du magasin",
+      "skuRange": "Nombre approximatif de produits",
+      "transportType": "Type de transport",
+      "serviceArea": "Zone de service",
+      "capacity": "Capacité de charge",
+      "fleetSize": "Taille de la flotte",
+      "cities": "Villes d’activité",
+      "vehicleClasses": "Classes de véhicules",
+      "managerContact": "Nom du gestionnaire de flotte",
+      "launchTimeline": "Échéance de lancement souhaitée",
+      "monthlyVolume": "Volume mensuel estimé",
+      "hours": "Heures d’ouverture",
+      "notes": "Autre chose à nous signaler"
+    },
+    "roles": {
+      "driver": {
+        "formBody": "Dites-nous comment vous joindre et ce que vous conduisez.",
+        "summaryTitle": "Conduisez avec Vonix",
+        "expects": "Ce qu’il faut pour prendre la route",
+        "checklist": ["Indiquez votre contact et votre ville", "Téléversez permis et documents du véhicule dans l’app", "Passez une vérification rapide et mettez-vous en ligne"],
+        "quick": ["fullName", "phone", "email", "city"],
+        "tailored": ["vehicle", "licenseStatus", "availability", "notes"]
+      },
+      "restaurant": {
+        "formBody": "Parlez-nous de votre restaurant et de vos coordonnées.",
+        "summaryTitle": "Vendez plus avec Vonix",
+        "expects": "Ce qui aide à configurer votre menu",
+        "checklist": ["Indiquez votre restaurant et votre contact", "Confirmez menu, établissements et horaires", "Lancez-vous auprès des clients locaux"],
+        "quick": ["businessName", "fullName", "phone", "city"],
+        "tailored": ["branches", "cuisine", "avgOrders", "hours", "notes"]
+      },
+      "shop": {
+        "formBody": "Parlez-nous de votre magasin ou épicerie.",
+        "summaryTitle": "Développez votre magasin avec Vonix",
+        "expects": "Ce qui aide à référencer votre magasin",
+        "checklist": ["Indiquez votre magasin et votre contact", "Confirmez catalogue et établissements", "Commencez à recevoir des commandes locales"],
+        "quick": ["storeName", "fullName", "phone", "city"],
+        "tailored": ["category", "skuRange", "branches", "hours", "notes"]
+      },
+      "cargo": {
+        "formBody": "Parlez-nous de votre activité de fret ou de coursier.",
+        "summaryTitle": "Transportez du fret avec Vonix",
+        "expects": "Ce qui aide à trouver les bonnes courses",
+        "checklist": ["Indiquez votre transport et votre contact", "Confirmez zone et capacité", "Commencez à recevoir des livraisons"],
+        "quick": ["fullName", "phone", "transportType", "city"],
+        "tailored": ["serviceArea", "capacity", "monthlyVolume", "notes"]
+      },
+      "fleet": {
+        "formBody": "Parlez-nous de votre flotte.",
+        "summaryTitle": "Faites travailler votre flotte",
+        "expects": "Ce qui aide à intégrer vos véhicules",
+        "checklist": ["Indiquez la taille de la flotte et le contact du gestionnaire", "Confirmez villes et classes de véhicules", "Intégrez chauffeurs et véhicules ensemble"],
+        "quick": ["managerContact", "phone", "email", "fleetSize"],
+        "tailored": ["cities", "vehicleClasses", "launchTimeline", "notes"]
+      }
+    }
+  },
+  "citiesBand": {
+    "title": "Déployé à travers l’Arménie",
+    "sub": "Les zones de service s’étendent sans cesse — vérifiez la disponibilité près de chez vous dans l’app.",
+    "closing": "Bientôt dans toute l’Arménie.",
+    "items": [
+      { "slug": "yerevan", "city": "Erevan", "tag": "Capitale · déjà actif" },
+      { "slug": "gyumri", "city": "Gyumri", "tag": "Pôle du Shirak" },
+      { "slug": "dilijan", "city": "Dilijan", "tag": "Ville forestière du Tavush" },
+      { "slug": "sevan", "city": "Sevan", "tag": "Au bord du lac" },
+      { "slug": "vanadzor", "city": "Vanadzor", "tag": "Centre du Lori" },
+      { "slug": "goris", "city": "Goris", "tag": "Sud du Syunik" },
+      { "slug": "tsaghkadzor", "city": "Tsaghkadzor", "tag": "Station de montagne" }
+    ]
+  },
   "nav": {
     "services": "Services",
     "business": "Vonix Business",
@@ -161,7 +247,7 @@ export const fr = {
   },
   "business": {
     "title": "Développez votre entreprise avec Vonix",
-    "sub": "Rejoignez des milliers de restaurants, magasins et coursiers qui gagnent sur la plateforme. Gérez les commandes, suivez vos revenus et touchez les clients dans toute l'Arménie.",
+    "sub": "Un réseau grandissant de restaurants, magasins et coursiers partout en Arménie. Gérez les commandes, suivez vos revenus et touchez les clients — le tout au même endroit.",
     "cta": "Ouvrir le portail partenaire",
     "checks": [
       {
@@ -201,8 +287,8 @@ export const fr = {
     "panelLabel": "Accès partenaire",
     "signInTab": "Connexion",
     "registerTab": "Créer un profil",
-    "signInTitle": "Heureux de vous revoir",
-    "signInBody": "Les partenaires peuvent gérer leur activité en toute sécurité dans l'app Vonix Business.",
+    "signInTitle": "Connexion au portail partenaire",
+    "signInBody": "Les partenaires approuvés gèrent leurs opérations dans le portail dédié Vonix Business. Nous vous indiquerons où vous connecter.",
     "appCta": "Contacter l'assistance partenaire",
     "signInNote": "Ce site ne demande pas les mots de passe des partenaires.",
     "registerTitle": "Rejoignez Vonix avec votre entreprise",
@@ -229,7 +315,6 @@ export const fr = {
       "shopsName": "Vonix Market",
       "fleetName": "Vonix Flotte",
       "dashboardImageAlt": "Tableau de bord multiservice de la flotte Vonix Business",
-      "livePreview": "APERÇU EN DIRECT",
       "live": "En direct",
       "paused": "Aperçu en pause",
       "location": "Zone desservie",
@@ -359,8 +444,8 @@ export const fr = {
     ],
     "consentPrefix": "J’accepte la",
     "consentLink": "Politique de confidentialité",
-    "submitInquiry": "Continuer vers l’espace partenaire",
-    "submitNote": "Aucune donnée de paiement n’est nécessaire pour commencer.",
+    "submitInquiry": "Envoyer la demande de partenariat",
+    "submitNote": "Votre application e-mail s’ouvrira avec votre demande prête à envoyer à Vonix — sans compte ni paiement.",
   },
   "navigationMenu": {
     "menuTitle": "Explorer Vonix",
