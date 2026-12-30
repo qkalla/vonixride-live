@@ -368,7 +368,7 @@ export const en = {
     contact: {
       title: "Contact us",
       sub: "Questions, partnerships or support — we reply within one business day.",
-      email: "support@vonix.am",
+      email: "support@vonixride.live",
       phone: "+374 77 000 000",
       address: "Yerevan, Armenia",
       formTitle: "Send a message",

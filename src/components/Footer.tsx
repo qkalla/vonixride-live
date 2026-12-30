@@ -2,6 +2,8 @@ import { useLang } from "../i18n";
 import type { Route } from "../router";
 import { LangSwitcher } from "./LangSwitcher";
 
+const YEAR = new Date().getFullYear();
+
 
 export function Footer({ navigate }: { navigate: (r: Route) => void }) {
   const { t } = useLang();
@@ -64,7 +66,7 @@ export function Footer({ navigate }: { navigate: (r: Route) => void }) {
         </nav>
       </div>
       <div className="container footer-bottom">
-        <span>© {new Date().getFullYear()} Vonix. {f.rights}</span>
+        <span>© {YEAR} Vonix. {f.rights}</span>
       </div>
     </footer>
   );

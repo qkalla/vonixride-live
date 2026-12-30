@@ -500,7 +500,7 @@ export const fr = {
     "contact": {
       "title": "Contactez-nous",
       "sub": "Questions, partenariats ou support — nous répondons sous un jour ouvré.",
-      "email": "support@vonix.am",
+      "email": "support@vonixride.live",
       "phone": "+374 77 000 000",
       "address": "Erevan, Arménie",
       "formTitle": "Envoyer un message",

@@ -496,7 +496,7 @@ export const es = {
     "contact": {
       "title": "Contáctanos",
       "sub": "Preguntas, alianzas o soporte — respondemos en un día laborable.",
-      "email": "support@vonix.am",
+      "email": "support@vonixride.live",
       "phone": "+374 77 000 000",
       "address": "Ereván, Armenia",
       "formTitle": "Enviar un mensaje",

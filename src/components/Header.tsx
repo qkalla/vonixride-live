@@ -4,6 +4,11 @@ import { useLang } from "../i18n";
 import { LangSwitcher } from "./LangSwitcher";
 import type { Route } from "../router";
 
+// Computed once at module load (not during render) so the copyright year stays
+// pure for the linter; the SPA mounts with createRoot, so there is no
+// prerender hydration to mismatch.
+const YEAR = new Date().getFullYear();
+
 export function Brand({ onClick }: { onClick?: () => void } = {}) {
   return (
     <a className="brand" href="#/" onClick={onClick ? (event) => { event.preventDefault(); onClick(); } : undefined}>
@@ -217,6 +222,8 @@ export function Header({ route, navigate }: { route: Route; navigate: (r: Route)
         </nav>
         <div className="vn-actions">
           <LangSwitcher />
+          {/* TODO(post-jan1): switch back to https://partners.vonixride.live once DNS + PIN auth are live */}
+          <a className="vn-partner-login" href="#/business/signup/choose-auth" onClick={(e) => { e.preventDefault(); window.sessionStorage.setItem("vonix.business.authMode", "signin"); go("/business/signup/choose-auth"); }}>{t.nav.partner}</a>
           <a className="vn-cta" href="#/download" onClick={(e) => { e.preventDefault(); go("/download"); }}>{t.nav.getApp}</a>
           <button
             type="button"
@@ -297,6 +304,8 @@ export function Header({ route, navigate }: { route: Route; navigate: (r: Route)
                   {renderQuickActions()}
                 </aside>
                 <footer className="vn-drawer-footer">
+                  {/* TODO(post-jan1): switch back to https://partners.vonixride.live once DNS + PIN auth are live */}
+                  <a className="vn-drawer-partner" href="#/business/signup/choose-auth" onClick={(e) => { e.preventDefault(); window.sessionStorage.setItem("vonix.business.authMode", "signin"); go("/business/signup/choose-auth"); }}>{t.nav.partner} →</a>
                   <div className="vn-drawer-socials" aria-label={t.navigationMenu.socialLabel}>
                     {socialLinks.map((item) => (
                       <a key={item.label} href={item.href} target="_blank" rel="noopener noreferrer" aria-label={`${t.navigationMenu.shareOn} ${item.label}`} title={`${t.navigationMenu.shareOn} ${item.label}`}>{item.short}</a>
@@ -307,7 +316,7 @@ export function Header({ route, navigate }: { route: Route; navigate: (r: Route)
                     <a href="#/privacy" onClick={(e) => { e.preventDefault(); go("/privacy"); }}>{t.navigationMenu.privacy}</a>
                     <a href="#/privacy" onClick={(e) => { e.preventDefault(); go("/privacy"); }}>{t.navigationMenu.cookies}</a>
                   </nav>
-                  <span className="vn-drawer-copy">© {new Date().getFullYear()} Vonix. {t.footer.rights}</span>
+                  <span className="vn-drawer-copy">© {YEAR} Vonix. {t.footer.rights}</span>
                 </footer>
               </div>
             </div>

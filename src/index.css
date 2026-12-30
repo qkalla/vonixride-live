@@ -5011,7 +5011,8 @@ body {
   display: none;
 }
 
-@media (min-width: 1024px) and (max-width: 1279px) {
+@media (min-width: 1024px) and (max-width: 1400px) {
+  .vn-links { gap: 2px; margin-inline-start: clamp(10px, 1.6vw, 24px); }
   .vn-link-btn {
     padding: 8px 9px;
     font-size: 13.5px;
@@ -5021,6 +5022,9 @@ body {
     padding: 0 14px;
     font-size: 13px;
   }
+  /* On mid-width desktops long locales (hy/ru) crowd the bar — trim the
+     Partner Login to just enough so the primary nav stays legible. */
+  .vn-partner-login { padding: 8px 10px; font-size: 13px; }
 }
 
 .vn-link-btn {
@@ -5894,3 +5898,149 @@ section[id],
   .biz-product-card { flex-direction: row; flex-wrap: wrap; align-items: center; }
   .biz-product-card strong { flex: 1 1 calc(100% - 70px); }
 }
+
+/* ==========================================================================
+   Bolt-style editorial 50/50 splits (Home) + Partner Login
+   ========================================================================== */
+.editorial-splits {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(48px, 7vw, 104px);
+  margin-top: clamp(32px, 5vw, 56px);
+}
+.editorial-split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: clamp(28px, 5vw, 72px);
+}
+.editorial-split.reverse .editorial-split-media { order: 2; }
+.editorial-split-media {
+  position: relative;
+  border-radius: 20px;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  /* Monochrome editorial fallback so a missing file never shows a broken icon */
+  background: linear-gradient(135deg, #eef1f6 0%, #e2e7f0 100%);
+  border: 1px solid var(--line);
+  min-width: 0;
+}
+.editorial-split-media img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+.editorial-split-copy { min-width: 0; }
+.editorial-eyebrow {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--blue);
+  margin-bottom: 14px;
+}
+.editorial-split-copy h3 {
+  font-size: clamp(26px, 3.4vw, 40px);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  margin: 0 0 14px;
+}
+.editorial-split-copy p {
+  font-size: clamp(15px, 1.4vw, 17.5px);
+  line-height: 1.6;
+  color: var(--muted);
+  max-width: 46ch;
+  margin: 0 0 22px;
+}
+.editorial-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 650;
+  color: #0b0b0f;
+  border-bottom: 2px solid transparent;
+  padding-bottom: 2px;
+  transition: gap 0.18s ease, border-color 0.18s ease;
+}
+.editorial-link:hover { gap: 12px; border-color: var(--blue); color: var(--blue); }
+[dir="rtl"] .editorial-link span { display: inline-block; transform: scaleX(-1); }
+
+@media (max-width: 860px) {
+  .editorial-split { grid-template-columns: 1fr; gap: 22px; }
+  .editorial-split.reverse .editorial-split-media { order: 0; }
+  .editorial-split-media { aspect-ratio: 16 / 10; }
+}
+
+/* Partner Login — permanent, no tokens/secrets in the URL */
+.vn-partner-login {
+  font-size: 14px;
+  font-weight: 600;
+  color: #0b0b0f;
+  padding: 9px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  white-space: nowrap;
+  transition: border-color 0.18s ease, color 0.18s ease;
+}
+.vn-partner-login:hover { border-color: var(--blue); color: var(--blue); }
+@media (max-width: 1024px) { .vn-partner-login { display: none; } }
+
+.vn-drawer-partner {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 650;
+  color: var(--blue);
+  margin-bottom: 14px;
+}
+
+/* ==========================================================================
+   Site-wide editorial refinement — flat surfaces, hairline borders, no muddy
+   shadows, unified radii, tabular numerals. Source-order overrides keep the
+   existing class architecture intact.
+   ========================================================================== */
+.svc-point,
+.stat-item,
+.dish-card,
+.food-restaurant-card,
+.acct-card,
+.acct-tile,
+.join-panel,
+.join-role,
+.join-doc,
+.service-card,
+.service-detail-card {
+  box-shadow: none;
+  border-radius: 16px;
+}
+.svc-point { padding: 24px 22px; transition: border-color .18s ease; }
+.svc-point:hover { box-shadow: none; border-color: var(--blue); }
+.svc-point-ic { border-radius: 10px; }
+
+/* Flat numbered steps — drop the gradient fill */
+.step { background: var(--bg-card, #fff); box-shadow: none; border-radius: 16px; transition: border-color .18s ease; }
+.step:hover { transform: none; border-color: var(--blue); }
+.step-num { font-variant-numeric: tabular-nums; }
+
+/* Flat stat rows with aligned numerals */
+.stat-item { padding: 22px 20px; }
+.stat-v { font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+
+/* Every AMD / numeric figure aligns */
+.stat-v, .est-total, .est-price, .fare-total, .biz-total, .est-fare, .est-meta,
+.hoc-fare, .hoc-meta, .dl-row strong, .dl-estimate, .acct-balance, [data-amd], .tabular { font-variant-numeric: tabular-nums; }
+
+/* Calmer hover on the hairline role rows */
+.earn-role-link:hover { background: var(--surface-alt, #f6f6f6); }
+
+/* Legal & long-form readability: comfortable measure, clear paragraph rhythm */
+.prose .narrow { max-width: 68ch; }
+.prose .narrow p { margin-bottom: 1.25em; }
+/* Flatten the mission tint into a calm hairline card */
+.mission-card { background: var(--surface-alt, #f6f6f6); border-radius: 16px; }
+.contact-ico svg { display: block; }

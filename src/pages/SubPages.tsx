@@ -417,7 +417,7 @@ export function BusinessAuthPage({ navigate }: { navigate: (route: Route) => voi
     const body = encodeURIComponent(
       `${copy.contactName}: ${contactName}\n${copy.businessName}: ${businessName}\n${story.jobTitle}: ${jobTitle}\n${story.companySize}: ${companySize}\n${story.setupOptionsLabel}: ${setupTitle}\n${copy.phone}: ${phone}\n${copy.email}: ${email}\n${copy.role}: ${roleTitle}`,
     );
-    window.location.href = `mailto:support@vonix.am?subject=${subject}&body=${body}`;
+    window.location.href = `mailto:support@vonixride.live?subject=${subject}&body=${body}`;
   };
 
   return (
@@ -464,7 +464,7 @@ export function BusinessAuthPage({ navigate }: { navigate: (route: Route) => voi
             <div className="business-auth-content" role="tabpanel">
               <h2>{copy.signInTitle}</h2>
               <p>{copy.signInBody}</p>
-              <a className="business-submit" href="mailto:support@vonix.am?subject=Vonix%20Business%20access">
+              <a className="business-submit" href="mailto:support@vonixride.live?subject=Vonix%20Business%20access">
                 {copy.appCta}<span aria-hidden="true">→</span>
               </a>
               <p className="business-form-note">{copy.signInNote}</p>
@@ -582,10 +582,10 @@ export function ContactPage() {
               {safeMailto(c.email) && (
                 <>
                   <a className="contact-row" href={safeMailto(c.email) ?? undefined}>
-                    <span className="contact-ico">@</span><div><small>{c.labelEmail}</small><strong>{c.email}</strong></div>
+                    <span className="contact-ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6 8.5-6"/></svg></span><div><small>{c.labelEmail}</small><strong>{c.email}</strong></div>
                   </a>
                   <a className="contact-row" href={`tel:${c.phone.replace(/\s/g, "")}`}>
-                    <span className="contact-ico">☎</span><div><small>{c.labelPhone}</small><strong>{c.phone}</strong></div>
+                    <span className="contact-ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="M6.5 3.5h3l1.5 4-2 1.5a12 12 0 0 0 5 5l1.5-2 4 1.5v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.5 5.7 2 2 0 0 1 6.5 3.5Z"/></svg></span><div><small>{c.labelPhone}</small><strong>{c.phone}</strong></div>
                   </a>
                 </>
               )}

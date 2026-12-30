@@ -475,7 +475,7 @@ export const ar = {
     "contact": {
       "title": "اتصل بنا",
       "sub": "أسئلة أو شراكات أو دعم — نرد خلال يوم عمل واحد.",
-      "email": "support@vonix.am",
+      "email": "support@vonixride.live",
       "phone": "+374 77 000 000",
       "address": "يريفان، أرمينيا",
       "formTitle": "أرسل رسالة",
