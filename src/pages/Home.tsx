@@ -1,7 +1,5 @@
-import { useRef } from "react";
 import { useLang } from "../i18n";
 import { Reveal } from "../components/Reveal";
-import { BusinessPreview } from "../components/previews";
 import { CheckIcon, AppleIcon, PlayIcon } from "../components/icons";
 import type { Route } from "../router";
 
@@ -18,15 +16,14 @@ function SectionHead({ title, sub }: { title: string; sub?: string }) {
 export function HomePage({ navigate }: { navigate: (r: Route) => void }) {
   const { t } = useLang();
   const h = t.hero;
-  const carRef = useRef<HTMLDivElement>(null);
-  const scrollCar = (dir: number) => carRef.current?.scrollBy({ left: dir * 380, behavior: "smooth" });
 
-  const CARDS: { to: Route; img: string }[] = [
-    { to: "/services/rides", img: "/cab.webp" },
-    { to: "/food", img: "/images/food.webp" },
-    { to: "/services/orders", img: "/grocery.webp" },
-    { to: "/services/courier", img: "/deliervy.webp" },
-    { to: "/services/cargo", img: "/cargo.webp" },
+  // Alternating 50/50 editorial splits built from existing, translated copy
+  // keys and locally optimized WebP photography (all under 350 KB).
+  const SPLITS: { key: string; to: Route; img: string; alt: string; tag: string; title: string; text: string }[] = [
+    { key: "rides", to: "/services/rides", img: "/cab.webp", alt: "A Vonix driver picking up a passenger", tag: t.svc.ride.tag, title: t.svc.ride.title, text: t.svc.ride.text },
+    { key: "food", to: "/food", img: "/fooody.webp", alt: "A fresh restaurant meal ready for delivery", tag: t.svc.food.tag, title: t.svc.food.title, text: t.svc.food.text },
+    { key: "markets", to: "/services/orders", img: "/grocery.webp", alt: "Fresh groceries from a local market", tag: t.svc.grocery.tag, title: t.svc.grocery.title, text: t.svc.grocery.text },
+    { key: "fleets", to: "/earn", img: "/cargo.webp", alt: "A Vonix cargo van on the road", tag: t.svc.cargo.tag, title: t.svc.cargo.title, text: t.svc.cargo.text },
   ];
 
   const goDownload = () => {
@@ -44,121 +41,38 @@ export function HomePage({ navigate }: { navigate: (r: Route) => void }) {
             </h1>
             <p className="hero-entity">{h.entityNote}</p>
             <div className="hero-actions">
-              <button className="btn btn-primary" onClick={goDownload}>{h.primary}</button>
-              <a className="btn btn-ghost" href="#/services" onClick={(e) => { e.preventDefault(); navigate("/services"); }}>{h.secondary}</a>
+              <button className="btn btn-primary" onClick={goDownload}>{t.nav.getApp}</button>
+              <a className="btn btn-ghost" href="#/business" onClick={(e) => { e.preventDefault(); navigate("/business"); window.scrollTo({ top: 0 }); }}>{t.earn.finalCta}</a>
             </div>
           </div>
         </div>
         <div className="hero-band">
-          <img src="/ride.webp" alt="Vonix ride" />
+          <img src="/ride.webp" alt="A Vonix ride arriving on a city street" width={1600} height={720} loading="eager" fetchPriority="high" decoding="async" />
         </div>
       </section>
 
-      <div className="strip">
-        <div className="strip-track">
-          {[...t.strip, ...t.strip].map((item, i) => (
-            <span className="strip-item" key={i}>{item}<i>✦</i></span>
-          ))}
-        </div>
-      </div>
-
-      <section className="section section-alt" id="services">
+      <section className="section" id="services">
         <div className="container">
           <SectionHead title={t.servicesPage.title} sub={t.servicesPage.sub} />
-          <div className="svc-carousel-wrap">
-            <div className="svc-carousel" ref={carRef}>
-              {CARDS.map((c, i) => {
-                const meta = t.svcShowcase[i];
-                return (
-                  <a className="svc-card reveal" key={meta.title} href={`#${c.to}`} onClick={(e) => { e.preventDefault(); navigate(c.to); window.scrollTo({ top: 0 }); }}>
-                    <div className="svc-card-visual">
-                      <img src={c.img} alt={meta.title} loading="lazy" />
-                    </div>
-                    <div className="svc-card-body">
-                      <h3>{meta.title}</h3>
-                      <p>{meta.sub}</p>
-                      <span className="svc-card-cta">{meta.cta} →</span>
-                    </div>
-                  </a>
-                );
-              })}
-            </div>
-            <div className="svc-carousel-nav">
-              <button type="button" aria-label={t.ui.prev} onClick={() => scrollCar(-1)}><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2"><path d="M19 12H5M11 18l-6-6 6-6"/></svg></button>
-              <button type="button" aria-label={t.ui.next} onClick={() => scrollCar(1)}><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
-            </div>
-          </div>
-        </div>
-      </section>
-
-
-      <section className="brand-band">
-        <div className="container brand-band-inner">
-          <Reveal>
-            <h2 className="display">{t.download.title}</h2>
-            <p>{t.earn.sub}</p>
-            <a className="btn btn-light" href="#/earn" onClick={(e) => { e.preventDefault(); navigate("/earn"); }}>{t.earn.title} →</a>
-          </Reveal>
-        </div>
-        <div className="brand-phone-wrap">
-          <img className="brand-phone" src="/app-phone.webp" alt="Vonix app" />
-        </div>
-      </section>
-      <section className="section earn-blocks-sec" id="earn">
-        <div className="container">
-          <div className="section-head reveal">
-            <h2 className="display">{t.earn.title}</h2>
-            <p>{t.earn.sub}</p>
-          </div>
-          <div className="earn-showcase-grid">
-            {[
-              {
-                key: "ride",
-                title: t.svc.ride.title,
-                text: t.svc.ride.text,
-                img: "/cab.webp",
-                to: "/earn/drivers",
-              },
-              {
-                key: "food",
-                title: t.svc.food.title,
-                text: t.svc.food.text,
-                img: "/images/food.webp",
-                to: "/services/orders",
-              },
-              {
-                key: "cargo",
-                title: t.svc.cargo.title,
-                text: t.svc.cargo.text,
-                img: "/cargo.webp",
-                to: "/earn/fleet",
-              },
-              {
-                key: "merchant",
-                title: `${t.earn.groups.restaurants.title} · ${t.earn.groups.fleet.title}`,
-                text: t.earn.groups.restaurants.text,
-                img: "/shoopss.webp",
-                to: "/earn/restaurants",
-              },
-            ].map((card) => (
-              <a
-                className="earn-showcase-card reveal"
-                key={card.key}
-                href={`#${card.to}`}
-                onClick={(event) => {
-                  event.preventDefault();
-                  navigate(card.to as Route);
-                  window.scrollTo({ top: 0 });
-                }}
-              >
-                <img className="earn-showcase-image" src={card.img} alt="" loading="lazy" />
-                <div className="earn-showcase-scrim" />
-                <div className="earn-showcase-copy">
-                  <h3>{card.title}</h3>
-                  <p>{card.text}</p>
-                  <span className="earn-showcase-pill">{t.earn.cta} <span aria-hidden="true">→</span></span>
+          <div className="editorial-splits">
+            {SPLITS.map((s, i) => (
+              <Reveal className={`editorial-split${i % 2 === 1 ? " reverse" : ""}`} key={s.key}>
+                <div className="editorial-split-media">
+                  <img src={s.img} alt={s.alt} width={1200} height={900} loading="lazy" decoding="async" />
                 </div>
-              </a>
+                <div className="editorial-split-copy">
+                  <span className="editorial-eyebrow">{s.tag}</span>
+                  <h3>{s.title}</h3>
+                  <p>{s.text}</p>
+                  <a
+                    className="editorial-link"
+                    href={`#${s.to}`}
+                    onClick={(e) => { e.preventDefault(); navigate(s.to); window.scrollTo({ top: 0 }); }}
+                  >
+                    {t.earn.cta} <span aria-hidden="true">→</span>
+                  </a>
+                </div>
+              </Reveal>
             ))}
           </div>
         </div>
@@ -179,7 +93,9 @@ export function HomePage({ navigate }: { navigate: (r: Route) => void }) {
               <a className="btn btn-ghost" href="#/business" onClick={(e) => { e.preventDefault(); navigate("/business"); }}>{t.nav.business}</a>
             </div>
           </div>
-          <div className="biz-wrap reveal"><BusinessPreview /></div>
+          <div className="biz-photo reveal">
+            <img src="/bussiens.webp" alt="A Vonix business partner coordinating deliveries" width={1200} height={900} loading="lazy" decoding="async" />
+          </div>
         </div>
       </section>
 
@@ -189,12 +105,16 @@ export function HomePage({ navigate }: { navigate: (r: Route) => void }) {
 
       <section className="section section-alt" id="cities" style={{ paddingTop: 0 }}>
         <div className="container">
-          <SectionHead title={t.cities.title} sub={t.cities.sub} />
-          <div className="cities">
-            {t.cities.list.map((city) => (
-              <span className="city-chip reveal" key={city}><span className="pulse" />{city}</span>
+          <SectionHead title={t.citiesBand.title} sub={t.citiesBand.sub} />
+          <div className="city-cards">
+            {t.citiesBand.items.map((c) => (
+              <Reveal className={`city-card city-card--${c.slug}`} key={c.slug}>
+                <div className="city-card-media" aria-hidden="true"><span>{c.city}</span></div>
+                <div className="city-card-label"><strong>{c.city}</strong><small>{c.tag}</small></div>
+              </Reveal>
             ))}
           </div>
+          <p className="cities-closing">{t.citiesBand.closing}</p>
         </div>
       </section>
 

@@ -278,7 +278,9 @@ export function OnboardingPage({ navigate }: { navigate: (r: Route) => void }) {
 
           {step === "done" && (
             <div className="join-body join-done">
-              <div className="join-done-ic">✓</div>
+              <div className="join-done-ic" aria-hidden="true">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round"><path d="M20 6 9 17l-5-5" /></svg>
+              </div>
               <h2>{j.doneTitle}</h2>
               <p className="join-sub">{j.doneText}</p>
               <div className="join-actions" style={{ justifyContent: "center" }}>

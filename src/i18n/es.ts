@@ -1,4 +1,90 @@
 export const es = {
+  "businessForm": {
+    "phonePlaceholder": "+374 XX XXX XXX",
+    "fields": {
+      "fullName": "Nombre completo",
+      "phone": "Número de teléfono",
+      "email": "Correo electrónico",
+      "city": "Ciudad",
+      "vehicle": "Año, marca y modelo del vehículo",
+      "licenseStatus": "Estado del permiso de conducir",
+      "availability": "Disponibilidad semanal",
+      "businessName": "Nombre del restaurante",
+      "branches": "Número de sucursales",
+      "cuisine": "Tipo de cocina",
+      "avgOrders": "Pedidos diarios promedio",
+      "storeName": "Nombre de la tienda",
+      "category": "Categoría de la tienda",
+      "skuRange": "Número aproximado de productos",
+      "transportType": "Tipo de transporte",
+      "serviceArea": "Área de servicio",
+      "capacity": "Capacidad de carga",
+      "fleetSize": "Tamaño de la flota",
+      "cities": "Ciudades de operación",
+      "vehicleClasses": "Clases de vehículos",
+      "managerContact": "Nombre del gestor de flota",
+      "launchTimeline": "Plazo de lanzamiento previsto",
+      "monthlyVolume": "Volumen mensual estimado",
+      "hours": "Horario de atención",
+      "notes": "Algo más que debamos saber"
+    },
+    "roles": {
+      "driver": {
+        "formBody": "Cuéntanos cómo contactarte y qué conduces.",
+        "summaryTitle": "Conduce con Vonix",
+        "expects": "Lo que necesitas para salir a la ruta",
+        "checklist": ["Comparte tu contacto y ciudad", "Sube licencia y documentos del vehículo en la app", "Pasa una revisión rápida y ponte en línea"],
+        "quick": ["fullName", "phone", "email", "city"],
+        "tailored": ["vehicle", "licenseStatus", "availability", "notes"]
+      },
+      "restaurant": {
+        "formBody": "Cuéntanos sobre tu restaurante y cómo contactarte.",
+        "summaryTitle": "Vende más con Vonix",
+        "expects": "Lo que ayuda a configurar tu menú",
+        "checklist": ["Comparte tu restaurante y contacto", "Confirma menú, sucursales y horarios", "Sal a los clientes locales"],
+        "quick": ["businessName", "fullName", "phone", "city"],
+        "tailored": ["branches", "cuisine", "avgOrders", "hours", "notes"]
+      },
+      "shop": {
+        "formBody": "Cuéntanos sobre tu tienda o supermercado.",
+        "summaryTitle": "Haz crecer tu tienda con Vonix",
+        "expects": "Lo que ayuda a listar tu tienda",
+        "checklist": ["Comparte tu tienda y contacto", "Confirma catálogo y sucursales", "Empieza a recibir pedidos locales"],
+        "quick": ["storeName", "fullName", "phone", "city"],
+        "tailored": ["category", "skuRange", "branches", "hours", "notes"]
+      },
+      "cargo": {
+        "formBody": "Cuéntanos sobre tu operación de carga o mensajería.",
+        "summaryTitle": "Mueve carga con Vonix",
+        "expects": "Lo que ayuda a asignar los envíos correctos",
+        "checklist": ["Comparte tu transporte y contacto", "Confirma área de servicio y capacidad", "Empieza a recibir entregas"],
+        "quick": ["fullName", "phone", "transportType", "city"],
+        "tailored": ["serviceArea", "capacity", "monthlyVolume", "notes"]
+      },
+      "fleet": {
+        "formBody": "Cuéntanos sobre tu flota.",
+        "summaryTitle": "Pon tu flota a trabajar",
+        "expects": "Lo que ayuda a incorporar tus vehículos",
+        "checklist": ["Comparte el tamaño de la flota y el contacto del gestor", "Confirma ciudades y clases de vehículos", "Incorpora conductores y vehículos juntos"],
+        "quick": ["managerContact", "phone", "email", "fleetSize"],
+        "tailored": ["cities", "vehicleClasses", "launchTimeline", "notes"]
+      }
+    }
+  },
+  "citiesBand": {
+    "title": "Presentes en toda Armenia",
+    "sub": "Las zonas de servicio siguen creciendo — consulta la disponibilidad en tu área desde la app.",
+    "closing": "Pronto en toda Armenia.",
+    "items": [
+      { "slug": "yerevan", "city": "Ereván", "tag": "Capital · ya activo" },
+      { "slug": "gyumri", "city": "Gyumri", "tag": "Centro de Shirak" },
+      { "slug": "dilijan", "city": "Dilijan", "tag": "Pueblo forestal de Tavush" },
+      { "slug": "sevan", "city": "Sevan", "tag": "Junto al lago" },
+      { "slug": "vanadzor", "city": "Vanadzor", "tag": "Centro de Lori" },
+      { "slug": "goris", "city": "Goris", "tag": "Sur de Syunik" },
+      { "slug": "tsaghkadzor", "city": "Tsaghkadzor", "tag": "Estación de montaña" }
+    ]
+  },
   "nav": {
     "services": "Servicios",
     "business": "Vonix Business",
@@ -225,7 +311,6 @@ export const es = {
       "shopsName": "Vonix Market",
       "fleetName": "Vonix Flota",
       "dashboardImageAlt": "Panel de flota multiservicio de Vonix Business",
-      "livePreview": "VISTA EN VIVO",
       "live": "En vivo",
       "paused": "Vista pausada",
       "location": "Zona de servicio",
@@ -496,7 +581,7 @@ export const es = {
     "contact": {
       "title": "Contáctanos",
       "sub": "Preguntas, alianzas o soporte — respondemos en un día laborable.",
-      "email": "support@vonix.am",
+      "email": "support@vonixride.live",
       "phone": "+374 77 000 000",
       "address": "Ereván, Armenia",
       "formTitle": "Enviar un mensaje",

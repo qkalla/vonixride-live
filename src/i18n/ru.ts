@@ -1,4 +1,90 @@
 export const ru = {
+  "businessForm": {
+    "phonePlaceholder": "+374 XX XXX XXX",
+    "fields": {
+      "fullName": "Полное имя",
+      "phone": "Номер телефона",
+      "email": "Эл. почта",
+      "city": "Город",
+      "vehicle": "Год, марка и модель авто",
+      "licenseStatus": "Статус водительских прав",
+      "availability": "Занятость в неделю",
+      "businessName": "Название ресторана",
+      "branches": "Количество филиалов",
+      "cuisine": "Тип кухни",
+      "avgOrders": "Среднее число заказов в день",
+      "storeName": "Название магазина",
+      "category": "Категория магазина",
+      "skuRange": "Примерное число товаров",
+      "transportType": "Тип транспорта",
+      "serviceArea": "Зона обслуживания",
+      "capacity": "Грузоподъёмность",
+      "fleetSize": "Размер автопарка",
+      "cities": "Города работы",
+      "vehicleClasses": "Классы автомобилей",
+      "managerContact": "Имя менеджера автопарка",
+      "launchTimeline": "Желаемые сроки запуска",
+      "monthlyVolume": "Ожидаемый объём в месяц",
+      "hours": "Часы работы",
+      "notes": "Что ещё нам следует знать"
+    },
+    "roles": {
+      "driver": {
+        "formBody": "Расскажите, как с вами связаться и на чём вы водите.",
+        "summaryTitle": "Водите с Vonix",
+        "expects": "Что понадобится, чтобы выйти на линию",
+        "checklist": ["Укажите контакт и город", "Загрузите права и документы на авто в приложении", "Пройдите быструю проверку и выходите на линию"],
+        "quick": ["fullName", "phone", "email", "city"],
+        "tailored": ["vehicle", "licenseStatus", "availability", "notes"]
+      },
+      "restaurant": {
+        "formBody": "Расскажите о своём ресторане и как с вами связаться.",
+        "summaryTitle": "Продавайте больше с Vonix",
+        "expects": "Что поможет настроить ваше меню",
+        "checklist": ["Укажите ресторан и контакт", "Подтвердите меню, филиалы и часы", "Выходите к местным клиентам"],
+        "quick": ["businessName", "fullName", "phone", "city"],
+        "tailored": ["branches", "cuisine", "avgOrders", "hours", "notes"]
+      },
+      "shop": {
+        "formBody": "Расскажите о своём магазине или продуктовой точке.",
+        "summaryTitle": "Развивайте магазин с Vonix",
+        "expects": "Что поможет разместить ваш магазин",
+        "checklist": ["Укажите магазин и контакт", "Подтвердите каталог и филиалы", "Начните принимать местные заказы"],
+        "quick": ["storeName", "fullName", "phone", "city"],
+        "tailored": ["category", "skuRange", "branches", "hours", "notes"]
+      },
+      "cargo": {
+        "formBody": "Расскажите о своей грузовой или курьерской работе.",
+        "summaryTitle": "Возите грузы с Vonix",
+        "expects": "Что поможет подобрать подходящие заказы",
+        "checklist": ["Укажите транспорт и контакт", "Подтвердите зону и грузоподъёмность", "Начните получать заказы на доставку"],
+        "quick": ["fullName", "phone", "transportType", "city"],
+        "tailored": ["serviceArea", "capacity", "monthlyVolume", "notes"]
+      },
+      "fleet": {
+        "formBody": "Расскажите о своём автопарке.",
+        "summaryTitle": "Задействуйте свой автопарк",
+        "expects": "Что поможет подключить ваши автомобили",
+        "checklist": ["Укажите размер парка и контакт менеджера", "Подтвердите города и классы авто", "Подключите водителей и машины вместе"],
+        "quick": ["managerContact", "phone", "email", "fleetSize"],
+        "tailored": ["cities", "vehicleClasses", "launchTimeline", "notes"]
+      }
+    }
+  },
+  "citiesBand": {
+    "title": "Построено по всей Армении",
+    "sub": "Зоны работы постоянно расширяются — проверяйте доступность в вашем районе в приложении.",
+    "closing": "Скоро по всей Армении.",
+    "items": [
+      { "slug": "yerevan", "city": "Ереван", "tag": "Столица · уже работает" },
+      { "slug": "gyumri", "city": "Гюмри", "tag": "Центр Ширака" },
+      { "slug": "dilijan", "city": "Дилижан", "tag": "Лесной город Тавуша" },
+      { "slug": "sevan", "city": "Севан", "tag": "У озера" },
+      { "slug": "vanadzor", "city": "Ванадзор", "tag": "Центр Лори" },
+      { "slug": "goris", "city": "Горис", "tag": "Юг Сюника" },
+      { "slug": "tsaghkadzor", "city": "Цахкадзор", "tag": "Горный курорт" }
+    ]
+  },
   "nav": {
     "services": "Услуги",
     "business": "Vonix Бизнес",
@@ -149,7 +235,7 @@ export const ru = {
   },
   "business": {
     "title": "Развивайте бизнес с Vonix",
-    "sub": "Тысячи ресторанов, магазинов и курьеров уже зарабатывают на платформе. Управляйте заказами, отслеживайте доход и привлекайте клиентов по всей Армении.",
+    "sub": "Растущая сеть ресторанов, магазинов и курьеров по всей Армении. Управляйте заказами, отслеживайте доход и привлекайте клиентов — всё в одном месте.",
     "cta": "Открыть портал партнёра",
     "checks": [
       {
@@ -186,8 +272,8 @@ export const ru = {
     "panelLabel": "Доступ партнёра",
     "signInTab": "Войти",
     "registerTab": "Создать профиль",
-    "signInTitle": "С возвращением",
-    "signInBody": "Партнёры могут безопасно управлять работой в приложении Vonix Business.",
+    "signInTitle": "Вход в портал партнёра",
+    "signInBody": "Утверждённые партнёры управляют операциями в специальном портале Vonix Business. Мы подскажем, где войти.",
     "appCta": "Связаться с поддержкой партнёров",
     "signInNote": "Этот сайт не запрашивает пароли партнёров.",
     "registerTitle": "Подключите бизнес к Vonix",
@@ -214,7 +300,6 @@ export const ru = {
       "shopsName": "Vonix Маркет",
       "fleetName": "Vonix Автопарк",
       "dashboardImageAlt": "Мультисервисная панель автопарка Vonix Business",
-      "livePreview": "ПРЕДПРОСМОТР",
       "live": "В эфире",
       "paused": "Предпросмотр на паузе",
       "location": "Зона работы",
@@ -344,8 +429,8 @@ export const ru = {
     ],
     "consentPrefix": "Я соглашаюсь с",
     "consentLink": "Политикой конфиденциальности",
-    "submitInquiry": "Продолжить к доступу партнёра",
-    "submitNote": "Для начала общения платёжные данные не нужны.",
+    "submitInquiry": "Отправить заявку партнёра",
+    "submitNote": "Ваше почтовое приложение откроется с готовой заявкой для Vonix — без аккаунта и оплаты.",
   },
   "navigationMenu": {
     "menuTitle": "Разделы Vonix",
@@ -485,7 +570,7 @@ export const ru = {
     "contact": {
       "title": "Свяжитесь с нами",
       "sub": "Вопросы, партнёрство или поддержка — отвечаем в течение одного рабочего дня.",
-      "email": "support@vonix.am",
+      "email": "support@vonixride.live",
       "phone": "+374 77 000 000",
       "address": "Ереван, Армения",
       "formTitle": "Отправить сообщение",

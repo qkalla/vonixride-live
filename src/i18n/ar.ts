@@ -1,4 +1,90 @@
 export const ar = {
+  "businessForm": {
+    "phonePlaceholder": "+374 XX XXX XXX",
+    "fields": {
+      "fullName": "الاسم الكامل",
+      "phone": "رقم الهاتف",
+      "email": "البريد الإلكتروني",
+      "city": "المدينة",
+      "vehicle": "سنة المركبة وطرازها",
+      "licenseStatus": "حالة رخصة القيادة",
+      "availability": "التوفر الأسبوعي",
+      "businessName": "اسم المطعم",
+      "branches": "عدد الفروع",
+      "cuisine": "نوع المطبخ",
+      "avgOrders": "متوسط الطلبات اليومية",
+      "storeName": "اسم المتجر",
+      "category": "فئة المتجر",
+      "skuRange": "العدد التقريبي للمنتجات",
+      "transportType": "نوع النقل",
+      "serviceArea": "منطقة الخدمة",
+      "capacity": "سعة التحميل",
+      "fleetSize": "حجم الأسطول",
+      "cities": "مدن العمل",
+      "vehicleClasses": "فئات المركبات",
+      "managerContact": "اسم مدير الأسطول",
+      "launchTimeline": "الجدول الزمني المطلوب للإطلاق",
+      "monthlyVolume": "الحجم الشهري المتوقع",
+      "hours": "ساعات العمل",
+      "notes": "أي شيء آخر يجب أن نعرفه"
+    },
+    "roles": {
+      "driver": {
+        "formBody": "أخبرنا كيف نتواصل معك وما الذي تقوده.",
+        "summaryTitle": "قُد مع Vonix",
+        "expects": "ما تحتاجه للانطلاق على الطريق",
+        "checklist": ["شارك بيانات التواصل والمدينة", "ارفع الرخصة ووثائق المركبة في التطبيق", "اجتَز مراجعة سريعة وابدأ العمل"],
+        "quick": ["fullName", "phone", "email", "city"],
+        "tailored": ["vehicle", "licenseStatus", "availability", "notes"]
+      },
+      "restaurant": {
+        "formBody": "أخبرنا عن مطعمك وكيفية التواصل معك.",
+        "summaryTitle": "بِع أكثر مع Vonix",
+        "expects": "ما يساعد على إعداد قائمتك",
+        "checklist": ["شارك مطعمك وبيانات التواصل", "أكِّد القائمة والفروع وساعات العمل", "انطلق إلى العملاء المحليين"],
+        "quick": ["businessName", "fullName", "phone", "city"],
+        "tailored": ["branches", "cuisine", "avgOrders", "hours", "notes"]
+      },
+      "shop": {
+        "formBody": "أخبرنا عن متجرك أو بقالتك.",
+        "summaryTitle": "طوِّر متجرك مع Vonix",
+        "expects": "ما يساعد على إدراج متجرك",
+        "checklist": ["شارك متجرك وبيانات التواصل", "أكِّد الكتالوج والفروع", "ابدأ باستقبال الطلبات المحلية"],
+        "quick": ["storeName", "fullName", "phone", "city"],
+        "tailored": ["category", "skuRange", "branches", "hours", "notes"]
+      },
+      "cargo": {
+        "formBody": "أخبرنا عن عمل الشحن أو التوصيل لديك.",
+        "summaryTitle": "انقل البضائع مع Vonix",
+        "expects": "ما يساعد على مطابقة الطلبات المناسبة",
+        "checklist": ["شارك وسيلة النقل وبيانات التواصل", "أكِّد منطقة الخدمة والسعة", "ابدأ باستقبال مهام التوصيل"],
+        "quick": ["fullName", "phone", "transportType", "city"],
+        "tailored": ["serviceArea", "capacity", "monthlyVolume", "notes"]
+      },
+      "fleet": {
+        "formBody": "أخبرنا عن أسطولك.",
+        "summaryTitle": "شغِّل أسطولك",
+        "expects": "ما يساعد على ضم مركباتك",
+        "checklist": ["شارك حجم الأسطول وبيانات المدير", "أكِّد المدن وفئات المركبات", "اضمم السائقين والمركبات معاً"],
+        "quick": ["managerContact", "phone", "email", "fleetSize"],
+        "tailored": ["cities", "vehicleClasses", "launchTimeline", "notes"]
+      }
+    }
+  },
+  "citiesBand": {
+    "title": "منتشرون عبر أرمينيا",
+    "sub": "مناطق الخدمة تتوسع باستمرار — تحقق من التوفر في منطقتك عبر التطبيق.",
+    "closing": "قريباً في كل أرمينيا.",
+    "items": [
+      { "slug": "yerevan", "city": "يريفان", "tag": "العاصمة · فعّالة الآن" },
+      { "slug": "gyumri", "city": "غيومري", "tag": "مركز شيراك" },
+      { "slug": "dilijan", "city": "ديليجان", "tag": "مدينة تافوش الحرجية" },
+      { "slug": "sevan", "city": "سيفان", "tag": "على ضفة البحيرة" },
+      { "slug": "vanadzor", "city": "فانادزور", "tag": "مركز لوري" },
+      { "slug": "goris", "city": "غوريس", "tag": "جنوب سيونيك" },
+      { "slug": "tsaghkadzor", "city": "تساغكادزور", "tag": "منتجع جبلي" }
+    ]
+  },
   "nav": {
     "services": "الخدمات",
     "business": "Vonix Business",
@@ -145,7 +231,7 @@ export const ar = {
   },
   "business": {
     "title": "انمِ أعمالك مع Vonix",
-    "sub": "انضم إلى آلاف المطاعم والمتاجر والسعاة الذين يكسبون على المنصة. أدر الطلبات وتتبع الأرباح واوصل إلى العملاء في أرمينيا.",
+    "sub": "شبكة متنامية من المطاعم والمتاجر والسعاة في جميع أنحاء أرمينيا. أدر الطلبات وتتبع الأرباح وتواصل مع العملاء — كل ذلك في مكان واحد.",
     "cta": "افتح بوابة الشركاء",
     "checks": [
       { "title": "قائمة طلبات مباشرة", "text": "اقبل وحضّر وأرسل في الوقت الفعلي." },
@@ -179,8 +265,8 @@ export const ar = {
     "panelLabel": "دخول الشركاء",
     "signInTab": "تسجيل الدخول",
     "registerTab": "إنشاء ملف",
-    "signInTitle": "مرحباً بعودتك",
-    "signInBody": "يمكن للشركاء إدارة أعمالهم بأمان عبر تطبيق Vonix Business.",
+    "signInTitle": "تسجيل الدخول إلى بوابة الشركاء",
+    "signInBody": "يدير الشركاء المعتمدون عملياتهم عبر بوابة Vonix Business المخصّصة. سنرشدك إلى مكان تسجيل الدخول.",
     "appCta": "التواصل مع دعم الشركاء",
     "signInNote": "هذا الموقع لا يطلب كلمات مرور الشركاء.",
     "registerTitle": "انضم بعملك إلى Vonix",
@@ -207,7 +293,6 @@ export const ar = {
       "shopsName": "Vonix Market",
       "fleetName": "Vonix Fleet",
       "dashboardImageAlt": "لوحة أسطول Vonix Business متعددة الخدمات",
-      "livePreview": "معاينة مباشرة",
       "live": "مباشر",
       "paused": "المعاينة متوقفة مؤقتاً",
       "location": "منطقة الخدمة",
@@ -334,8 +419,8 @@ export const ar = {
     ],
     "consentPrefix": "أوافق على",
     "consentLink": "سياسة الخصوصية",
-    "submitInquiry": "المتابعة إلى وصول الشركاء",
-    "submitNote": "لا تحتاج إلى بيانات دفع لبدء التواصل.",
+    "submitInquiry": "إرسال طلب الشراكة",
+    "submitNote": "سيفتح تطبيق البريد لديك وطلبك جاهز للإرسال إلى Vonix — دون حساب أو دفع.",
   },
   "navigationMenu": {
     "menuTitle": "استكشف Vonix",
@@ -475,7 +560,7 @@ export const ar = {
     "contact": {
       "title": "اتصل بنا",
       "sub": "أسئلة أو شراكات أو دعم — نرد خلال يوم عمل واحد.",
-      "email": "support@vonix.am",
+      "email": "support@vonixride.live",
       "phone": "+374 77 000 000",
       "address": "يريفان، أرمينيا",
       "formTitle": "أرسل رسالة",

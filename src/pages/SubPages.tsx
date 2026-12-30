@@ -79,7 +79,7 @@ const BUSINESS_ROLE_IMAGES: Record<BusinessRole, string> = {
   restaurant: "/deliervy.webp",
   shop: "/shoopss.webp",
   cargo: "/cargo.webp",
-  fleet: "/business-dashboard.webp",
+  fleet: "/cargoo.webp",
 };
 
 function BusinessBrand() {
@@ -112,11 +112,6 @@ export function BusinessOverviewPage({ navigate }: { navigate: (route: Route) =>
           <span className="business-eyebrow">{story.heroEyebrow}</span>
           <h1>{story.heroTitle}</h1>
           <p>{story.heroBody}</p>
-          <div className="business-overview-context">
-            <span>Yerevan, Armenia</span><i aria-hidden="true" />
-            <span>+374</span><i aria-hidden="true" />
-            <span>AMD</span>
-          </div>
           <div className="business-overview-actions">
             <BusinessRouteLink className="business-submit" to="/business/get-started" navigate={navigate}>
               {flow.overviewCta}<span aria-hidden="true">→</span>
@@ -166,20 +161,14 @@ export function BusinessOverviewPage({ navigate }: { navigate: (route: Route) =>
             <span className="business-feature-index">01</span>
             <h3>{story.teamTitle}</h3>
             <p>{story.teamBody}</p>
-            <BusinessRouteLink to="/business/get-started" navigate={navigate} className="business-text-link">
-              {flow.overviewCta}<span aria-hidden="true">→</span>
-            </BusinessRouteLink>
           </article>
           <article className="business-feature-card">
             <span className="business-feature-index">02</span>
             <h3>{story.ordersTitle}</h3>
             <p>{story.ordersBody}</p>
-            <BusinessRouteLink to="/business/get-started" navigate={navigate} className="business-text-link">
-              {flow.overviewCta}<span aria-hidden="true">→</span>
-            </BusinessRouteLink>
           </article>
           <div className="business-feature-media">
-            <img src="/business-dashboard.webp" alt={story.dashboardAlt} />
+            <img src="/delivery.webp" alt={story.dashboardAlt} loading="lazy" decoding="async" />
           </div>
         </div>
       </section>
@@ -231,19 +220,17 @@ export function BusinessOverviewPage({ navigate }: { navigate: (route: Route) =>
         </div>
       </section>
 
-      <section className="business-referral-section">
-        <div>
+      <section className="business-referral-band">
+        <div className="business-referral-copy">
           <span className="business-eyebrow">{story.referralEyebrow}</span>
           <h2>{story.referralTitle}</h2>
           <p>{story.referralBody}</p>
+        </div>
+        <div className="business-referral-aside">
+          <small>{story.referralNote}</small>
           <BusinessRouteLink to="/business/get-started" navigate={navigate} className="business-submit">
             {flow.overviewCta}<span aria-hidden="true">→</span>
           </BusinessRouteLink>
-        </div>
-        <div className="business-referral-mark" aria-label={story.referralMetric}>
-          <span>{story.referralMetric}</span>
-          <strong>AMD</strong>
-          <small>{story.referralNote}</small>
         </div>
       </section>
 
@@ -269,15 +256,10 @@ export function BusinessGetStartedPage({ navigate }: { navigate: (route: Route) 
   const copy = t.businessPortal;
   const flow = t.businessFlow;
   const story = t.businessExperience;
-  const [role, setRole] = useState<BusinessRole>("restaurant");
+  const form = t.businessForm;
+  const [role, setRole] = useState<BusinessRole>("driver");
   const [setupType, setSetupType] = useState<"quick" | "tailored">("quick");
-  const [firstName, setFirstName] = useState("");
-  const [lastName, setLastName] = useState("");
-  const [companyEmail, setCompanyEmail] = useState("");
-  const [phone, setPhone] = useState("+374 ");
-  const [jobTitle, setJobTitle] = useState("");
-  const [companyName, setCompanyName] = useState("");
-  const [companySize, setCompanySize] = useState("");
+  const [values, setValues] = useState<Record<string, string>>({});
   const roles: { id: BusinessRole; title: string }[] = [
     { id: "driver", title: copy.roles.driver },
     { id: "restaurant", title: copy.roles.restaurant },
@@ -285,21 +267,22 @@ export function BusinessGetStartedPage({ navigate }: { navigate: (route: Route) 
     { id: "cargo", title: copy.roles.cargo },
     { id: "fleet", title: copy.roles.fleet },
   ];
-  const continueToAuth = (event: FormEvent<HTMLFormElement>) => {
+  const roleTitle = copy.roles[role];
+  const cfg = form.roles[role];
+  const fieldKeys: string[] = setupType === "quick" ? cfg.quick : [...cfg.quick, ...cfg.tailored];
+  const labelOf = (key: string) => form.fields[key as keyof typeof form.fields] ?? key;
+  const setField = (key: string, value: string) => setValues((prev) => ({ ...prev, [key]: value }));
+
+  const submitInquiry = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    window.sessionStorage.setItem("vonix.business.role", role);
-    window.sessionStorage.setItem("vonix.business.authMode", "register");
-    window.sessionStorage.setItem("vonix.business.setupType", setupType);
-    window.sessionStorage.setItem("vonix.business.firstName", firstName);
-    window.sessionStorage.setItem("vonix.business.lastName", lastName);
-    window.sessionStorage.setItem("vonix.business.companyEmail", companyEmail);
-    window.sessionStorage.setItem("vonix.business.phone", phone);
-    window.sessionStorage.setItem("vonix.business.jobTitle", jobTitle);
-    window.sessionStorage.setItem("vonix.business.companyName", companyName);
-    window.sessionStorage.setItem("vonix.business.companySize", companySize);
-    navigate("/business/signup/choose-auth");
+    const setupLabel = setupType === "quick" ? story.quickTitle : story.tailoredTitle;
+    const lines = fieldKeys
+      .map((key) => `${labelOf(key)}: ${(values[key] ?? "").trim()}`)
+      .join("\n");
+    const subject = encodeURIComponent(`Vonix Business — ${roleTitle} — ${setupLabel}`);
+    const body = encodeURIComponent(`${cfg.summaryTitle}\n${roleTitle} · ${setupLabel}\n\n${lines}`);
+    window.location.href = `mailto:support@vonixride.live?subject=${subject}&body=${body}`;
   };
-  const selectedRole = roles.find((item) => item.id === role)!;
 
   return (
     <section className="business-journey">
@@ -310,69 +293,82 @@ export function BusinessGetStartedPage({ navigate }: { navigate: (route: Route) 
         <p>{story.setupBody}</p>
       </div>
 
-      <div className="business-setup-options" role="tablist" aria-label={story.setupOptionsLabel}>
-        {(["quick", "tailored"] as const).map((type) => (
-          <button type="button" role="tab" aria-selected={setupType === type} className={setupType === type ? "active" : ""} key={type} onClick={() => setSetupType(type)}>
-            <span>{type === "quick" ? story.quickTitle : story.tailoredTitle}</span>
-            <small>{type === "quick" ? story.quickBody : story.tailoredBody}</small>
+      <div className="business-role-grid" role="radiogroup" aria-label={flow.roleTitle}>
+        {roles.map((item) => (
+          <button type="button" role="radio" aria-checked={role === item.id} className={`business-role-card${role === item.id ? " active" : ""}`} key={item.id} onClick={() => { setRole(item.id); setValues({}); }}>
+            <span className="business-role-radio" aria-hidden="true" />
+            <strong>{item.title}</strong>
+            <span aria-hidden="true">→</span>
           </button>
         ))}
       </div>
 
-      <form className="business-inquiry-form" onSubmit={continueToAuth}>
-        <div className="business-inquiry-intro">
-          <div>
-            <span className="business-eyebrow">{story.formEyebrow}</span>
-            <h2>{story.formTitle}</h2>
-            <p>{story.formBody}</p>
+      <div className="business-journey-grid">
+        <form className="business-inquiry-form" onSubmit={submitInquiry}>
+          <div className="business-setup-options" role="tablist" aria-label={story.setupOptionsLabel}>
+            {(["quick", "tailored"] as const).map((type) => (
+              <button type="button" role="tab" aria-selected={setupType === type} className={setupType === type ? "active" : ""} key={type} onClick={() => setSetupType(type)}>
+                <span>{type === "quick" ? story.quickTitle : story.tailoredTitle}</span>
+                <small>{type === "quick" ? story.quickBody : story.tailoredBody}</small>
+              </button>
+            ))}
           </div>
-          <div className="business-inquiry-context"><span>+374</span><i />Yerevan <i />AMD</div>
-        </div>
 
-        <div className="business-role-grid" role="radiogroup" aria-label={flow.roleTitle}>
-          {roles.map((item) => (
-            <button type="button" role="radio" aria-checked={role === item.id} className={`business-role-card${role === item.id ? " active" : ""}`} key={item.id} onClick={() => setRole(item.id)}>
-              <span className="business-role-radio" aria-hidden="true" />
-              <strong>{item.title}</strong>
-              <span aria-hidden="true">→</span>
-            </button>
-          ))}
-        </div>
+          <div className="business-inquiry-intro">
+            <h2>{story.formTitle}</h2>
+            <p>{cfg.formBody}</p>
+          </div>
 
-        <div className="business-fields business-inquiry-fields">
-          <label><span>{story.firstName}</span><input required autoComplete="given-name" value={firstName} onChange={(event) => setFirstName(event.target.value)} /></label>
-          <label><span>{story.lastName}</span><input required autoComplete="family-name" value={lastName} onChange={(event) => setLastName(event.target.value)} /></label>
-          <label><span>{story.companyEmail}</span><input required type="email" autoComplete="email" value={companyEmail} onChange={(event) => setCompanyEmail(event.target.value)} /></label>
-          <label><span>{story.phoneNumber}</span><input required type="tel" inputMode="tel" autoComplete="tel" dir="ltr" value={phone} onChange={(event) => setPhone(event.target.value)} /></label>
-          <label><span>{story.jobTitle}</span><input required autoComplete="organization-title" value={jobTitle} onChange={(event) => setJobTitle(event.target.value)} /></label>
-          <label><span>{story.companyName}</span><input required autoComplete="organization" value={companyName} onChange={(event) => setCompanyName(event.target.value)} /></label>
-          <label className="business-role-field"><span>{story.companySize}</span>
-            <select required value={companySize} onChange={(event) => setCompanySize(event.target.value)}>
-              <option value="" disabled>{story.companySizePlaceholder}</option>
-              {story.companySizeOptions.map((option) => <option value={option.value} key={option.value}>{option.label}</option>)}
-            </select>
-          </label>
-        </div>
-        <div className="business-consent">
-          <input required type="checkbox" id="business-consent" />
-          <span><label htmlFor="business-consent">{story.consentPrefix}</label> <BusinessRouteLink to="/privacy" navigate={navigate} className="business-consent-link">{story.consentLink}</BusinessRouteLink>.</span>
-        </div>
-        <div className="business-inquiry-submit">
-          <button type="submit" className="business-submit">{story.submitInquiry}<span aria-hidden="true">→</span></button>
-          <p>{story.submitNote}</p>
-        </div>
-      </form>
+          <div className="business-fields business-inquiry-fields">
+            {fieldKeys.map((key) => {
+              const req = cfg.quick.includes(key);
+              if (key === "notes") {
+                return (
+                  <label className="business-field-wide" key={key}>
+                    <span>{labelOf(key)}</span>
+                    <textarea rows={3} value={values[key] ?? ""} onChange={(event) => setField(key, event.target.value)} />
+                  </label>
+                );
+              }
+              const type = key === "email" ? "email" : key === "phone" ? "tel" : "text";
+              return (
+                <label className={key === "serviceArea" || key === "cities" || key === "vehicle" ? "business-field-wide" : ""} key={key}>
+                  <span>{labelOf(key)}</span>
+                  <input
+                    required={req}
+                    type={type}
+                    {...(key === "phone" ? { inputMode: "tel" as const, dir: "ltr" as const, placeholder: form.phonePlaceholder } : {})}
+                    {...(key === "email" ? { dir: "ltr" as const } : {})}
+                    value={values[key] ?? ""}
+                    onChange={(event) => setField(key, event.target.value)}
+                  />
+                </label>
+              );
+            })}
+          </div>
 
-      <section className="business-setup-proof">
-        <h2>{flow.stepsTitle}</h2>
-        <ol className="business-setup-steps">
-          {flow.setupSteps.map((step, index) => <li key={step}><span>{String(index + 1).padStart(2, "0")}</span>{step}</li>)}
-        </ol>
-        <div className="business-setup-proof-image">
-          <img src={BUSINESS_ROLE_IMAGES[role]} alt={selectedRole.title} />
-          <span>{selectedRole.title}</span>
-        </div>
-      </section>
+          <div className="business-consent">
+            <input required type="checkbox" id="business-consent" />
+            <span><label htmlFor="business-consent">{story.consentPrefix}</label> <BusinessRouteLink to="/privacy" navigate={navigate} className="business-consent-link">{story.consentLink}</BusinessRouteLink>.</span>
+          </div>
+          <div className="business-inquiry-submit">
+            <button type="submit" className="business-submit">{story.submitInquiry}<span aria-hidden="true">→</span></button>
+            <p>{story.submitNote}</p>
+          </div>
+        </form>
+
+        <aside className="business-summary-rail" aria-live="polite">
+          <div className="business-summary-media">
+            <img src={BUSINESS_ROLE_IMAGES[role]} alt={roleTitle} loading="lazy" decoding="async" />
+            <span>{roleTitle}</span>
+          </div>
+          <h2>{cfg.summaryTitle}</h2>
+          <p className="business-summary-expects">{cfg.expects}</p>
+          <ol className="business-summary-steps">
+            {cfg.checklist.map((step, index) => <li key={step}><span>{String(index + 1).padStart(2, "0")}</span>{step}</li>)}
+          </ol>
+        </aside>
+      </div>
     </section>
   );
 }
@@ -417,7 +413,7 @@ export function BusinessAuthPage({ navigate }: { navigate: (route: Route) => voi
     const body = encodeURIComponent(
       `${copy.contactName}: ${contactName}\n${copy.businessName}: ${businessName}\n${story.jobTitle}: ${jobTitle}\n${story.companySize}: ${companySize}\n${story.setupOptionsLabel}: ${setupTitle}\n${copy.phone}: ${phone}\n${copy.email}: ${email}\n${copy.role}: ${roleTitle}`,
     );
-    window.location.href = `mailto:support@vonix.am?subject=${subject}&body=${body}`;
+    window.location.href = `mailto:support@vonixride.live?subject=${subject}&body=${body}`;
   };
 
   return (
@@ -427,18 +423,12 @@ export function BusinessAuthPage({ navigate }: { navigate: (route: Route) => voi
           <BusinessBrand />
         </BusinessRouteLink>
         <div className="business-auth-showcase-image">
-          <img src="/business-dashboard.webp" alt={copy.preview.dashboardImageAlt} />
-          <span>{copy.preview.livePreview}</span>
+          <img src="/bussiens.webp" alt={story.photoAlt} loading="lazy" decoding="async" />
         </div>
         <div className="business-auth-showcase-copy">
           <span className="business-eyebrow">{copy.eyebrow}</span>
           <h2>{flow.getStartedTitle}</h2>
           <p>{flow.getStartedBody}</p>
-        </div>
-        <div className="business-auth-context">
-          <span>Yerevan, Armenia</span><i aria-hidden="true" />
-          <span>+374</span><i aria-hidden="true" />
-          <span>AMD</span>
         </div>
       </aside>
       <div className="business-auth-panel">
@@ -464,7 +454,7 @@ export function BusinessAuthPage({ navigate }: { navigate: (route: Route) => voi
             <div className="business-auth-content" role="tabpanel">
               <h2>{copy.signInTitle}</h2>
               <p>{copy.signInBody}</p>
-              <a className="business-submit" href="mailto:support@vonix.am?subject=Vonix%20Business%20access">
+              <a className="business-submit" href="mailto:support@vonixride.live?subject=Vonix%20Business%20access">
                 {copy.appCta}<span aria-hidden="true">→</span>
               </a>
               <p className="business-form-note">{copy.signInNote}</p>
@@ -520,29 +510,21 @@ export function BusinessAuthPage({ navigate }: { navigate: (route: Route) => voi
 
 export function CitiesPage() {
   const { t } = useLang();
-  const cg = t.citiesGroups;
-  const capital = ["Yerevan", "Abovyan", "Arabkir", "Kentron", "Erebuni", "Malatia-Sebastia"];
-  const regions = t.cities.list.filter((c) => !capital.includes(c));
+  const band = t.citiesBand;
   return (
     <>
       <PageHero title={t.pages.citiesPage.title} sub={t.pages.citiesPage.sub} />
       <section className="section section-alt" style={{ paddingTop: "3rem" }}>
-        <div className="container cities-hub">
-          <Reveal className="city-group">
-            <h3>{cg.capital}</h3>
-            <p>{cg.capitalNote}</p>
-            <div className="city-chips">{capital.map((c) => <span className="city-chip" key={c}><span className="pulse" />{c}</span>)}</div>
-          </Reveal>
-          <Reveal className="city-group">
-            <h3>{cg.airport}</h3>
-            <p>{cg.airportNote}</p>
-            <div className="city-chips"><span className="city-chip"><span className="pulse" />Zvartnots Airport</span></div>
-          </Reveal>
-          <Reveal className="city-group">
-            <h3>{cg.regions}</h3>
-            <p>{cg.regionsNote}</p>
-            <div className="city-chips">{regions.map((c) => <span className="city-chip" key={c}><span className="pulse" />{c}</span>)}</div>
-          </Reveal>
+        <div className="container">
+          <div className="city-cards">
+            {band.items.map((c) => (
+              <Reveal className={`city-card city-card--${c.slug}`} key={c.slug}>
+                <div className="city-card-media" aria-hidden="true"><span>{c.city}</span></div>
+                <div className="city-card-label"><strong>{c.city}</strong><small>{c.tag}</small></div>
+              </Reveal>
+            ))}
+          </div>
+          <p className="cities-closing">{band.closing}</p>
         </div>
       </section>
     </>
@@ -582,10 +564,10 @@ export function ContactPage() {
               {safeMailto(c.email) && (
                 <>
                   <a className="contact-row" href={safeMailto(c.email) ?? undefined}>
-                    <span className="contact-ico">@</span><div><small>{c.labelEmail}</small><strong>{c.email}</strong></div>
+                    <span className="contact-ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6 8.5-6"/></svg></span><div><small>{c.labelEmail}</small><strong>{c.email}</strong></div>
                   </a>
                   <a className="contact-row" href={`tel:${c.phone.replace(/\s/g, "")}`}>
-                    <span className="contact-ico">☎</span><div><small>{c.labelPhone}</small><strong>{c.phone}</strong></div>
+                    <span className="contact-ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="M6.5 3.5h3l1.5 4-2 1.5a12 12 0 0 0 5 5l1.5-2 4 1.5v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.5 5.7 2 2 0 0 1 6.5 3.5Z"/></svg></span><div><small>{c.labelPhone}</small><strong>{c.phone}</strong></div>
                   </a>
                 </>
               )}
